@@ -6,6 +6,11 @@ Materialsammlung „Politik und Wirtschaft“ von S. Thel (Hohe Landesschule Han
 - Materialien in `e-phase/` und `q-phase/` (weitere Stufenordner nach Bedarf); gemeinsame Dateien in `assets/`.
 - Bestehende Adressen nicht umbenennen, damit Links der Schüler weiter funktionieren.
 
+## Bezug zum Kerncurriculum
+- Maßgeblich ist der KCGO Politik und Wirtschaft in der Fassung vom 21.04.2026 (Q4 mit drei Themenfeldern, eines per Erlass). Ältere Auszüge mit fünf Q4-Themenfeldern sind überholt.
+- Jedes Oberstufen-Material zeigt in der Kopfzeile die Themenfeldnummer in der Schreibweise des KCGO (z. B. „E2.2“, „Q3.1“) und enthält Hinweise für Lehrkräfte mit Einbettung in den KCGO (Themenfeld, Fachkategorien). Kacheln bleiben ohne Jahrgangsangabe.
+- Fachbegriffe und Fachkategorien wie im KCGO verwenden.
+
 ## Ablauf
 - Neue Tools entstehen zuerst als Claude-Artefakt. Auf GitHub kommen sie erst, wenn Steffen es ausdrücklich sagt, dann immer mit Kachel auf der Startseite (`index.html`, Liste `INHALTE`).
 - Änderungen an einem Tool werden auf GitHub **und** im zugehörigen Claude-Artefakt gemacht, sofern es ein Artefakt gibt.

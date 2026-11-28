@@ -148,6 +148,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;text-
 .is-teacher .eh{display:block}
 .teacher-flag{display:none;font-size:.85rem;color:var(--acc);font-weight:600}
 .is-teacher .teacher-flag{display:block}
+.teacher-flag.kcgo{font-weight:400;color:inherit;margin:4px 0 8px}
 .task .done{color:var(--ok);font-weight:700;font-size:.85rem}
 h3{font-size:1.25rem}
 
@@ -184,7 +185,7 @@ h3{font-size:1.25rem}
 <header class="top">
   <div class="brand">
     <h1>Weltreise der Waren</h1>
-    <p>Ökonomische Globalisierung entlang von Liefer- und Produktionsketten · PoWi Q3</p>
+    <p>Ökonomische Globalisierung entlang von Liefer- und Produktionsketten · PoWi Q3.2</p>
   </div>
   <div class="seg" role="group" aria-label="Produkt wählen">
     <button id="b-jeans" aria-pressed="true">Jeans</button>
@@ -849,6 +850,7 @@ function taskView(){
     <p>${t.q}</p><div><button class="ghost" data-click="${t.id}">${S.clickTask===t.id?'Läuft …':'Aufgabe starten'}</button></div></div>`).join('')}
   <div class="label" style="margin-top:6px">Schriftliche Aufgaben: ${p.name}</div>
   <span class="teacher-flag">Erwartungshorizonte sind eingeblendet.</span>
+  <div class="teacher-flag kcgo"><b>Einbettung:</b> KCGO Politik und Wirtschaft, Themenfeld Q3.2 Strukturwandel der Weltwirtschaft als Herausforderung ökonomischer Globalisierung (grundlegendes Niveau): Globalisierung von Unternehmen und Produktionsprozessen (Veränderungen internationaler Arbeitsteilung, Lieferkettenproblematik, Standortfaktoren), Standortwettbewerb und dessen soziale und ökologische Folgen. Im Leistungskurs Anknüpfung an komparative Kostenvorteile. Fachkategorien: Koordination und Interdependenz durch Märkte und Kreisläufe, Interessen und Bedürfnisse, Konflikte, Knappheit, Instabilitäten.</div>
   ${own.map(t=>taskCard(t,++n)).join('')}
   <div class="label" style="margin-top:6px">Vertiefung: Vergleich beider Weltreisen</div>
   <p class="note">Nur bearbeiten, wenn auch die Weltreise ${S.prod==='jeans'?'des':'der'} ${other.name} erkundet wurde.</p>
