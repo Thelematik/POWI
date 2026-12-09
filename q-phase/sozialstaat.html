@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Sozialstaat</title>
+<meta name="claude:search" content="Interaktive Lerneinheit für Politik und Wirtschaft zum deutschen Sozialstaat mit Kapiteln zum Durchklicken. Man erkundet die Geschichte, die fünf Säulen der Sozialversicherung, eine Lohnabrechnung, die Gestaltungsprinzipien, einen Rentensimulator zum Umlageverfahren, den Bundeshaushalt und Streitfragen der Sozialpolitik und prüft sich am Ende mit einem Quiz.">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* VOICE: sachlich wie ein gutes Schulbuch, Zahlen mit Stand und Quelle
+   IDEA: die Lohnabrechnung und der Haushaltsplan, also die Papiere, in denen der Sozialstaat sichtbar wird
+   PICTURE: Säulen der Sozialversicherung, Lohnzettel zum Schieben, Rentensimulator mit großem Ergebnis
+   COLOUR and TYPE: Papierweiß, Behördenblau als Leitfarbe, Ziegelrot als Akzent; Source Sans 3, Source Serif 4, Source Code Pro
+   LAYOUT: eine Spalte mit Kapiteln zum Durchklicken, Kapitelleiste oben */
+html{scrollbar-gutter:stable;font-size:19px;scroll-padding-top:110px}
+:root{
+  --bg:#f7f6f2;--paper:#ffffff;--paper2:#eef1f3;--ink:#1b2328;--muted:#5a6670;
+  --blue:#1f4e6b;--blue-soft:#dbe7ef;--red:#b23a26;--red-soft:#f6e1dc;--green:#2f6b45;--green-soft:#dcefe2;
+  --line:#d6dbdf;--shadow:0 1px 2px rgba(20,30,40,.07);
+  --c1:#1f4e6b;--c2:#b23a26;--c3:#c08a1e;--c4:#2f6b45;--c5:#6b4b8a;
+}
+:root[data-theme=dark]{
+  --bg:#12171b;--paper:#1a2127;--paper2:#222b32;--ink:#e6ebee;--muted:#a3afb8;
+  --blue:#8ab9d6;--blue-soft:#1f3442;--red:#ec8d76;--red-soft:#3d2520;--green:#86c69b;--green-soft:#1d3326;
+  --line:#33404a;--shadow:none;
+  --c1:#8ab9d6;--c2:#ec8d76;--c3:#e2b85a;--c4:#86c69b;--c5:#b9a0d6;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;text-wrap:balance;margin:0}
+.num,code{font-family:"Source Code Pro",ui-monospace,monospace}
+button,input,select{font:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;padding:26px 0 18px;border-bottom:3px solid var(--ink)}
+.kc{font-family:"Source Code Pro",monospace;font-size:.72rem;color:var(--red);font-weight:600}
+h1{font-size:clamp(2rem,6vw,2.7rem)}
+.sub{color:var(--muted);margin:6px 0 0;max-width:52ch}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;min-height:40px;padding:6px 12px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.primary{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+:root[data-theme=dark] .btn.primary{color:#0d1418}
+nav.kap{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav.kap a{font-size:.8rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--paper)}
+nav.kap a.on{color:var(--ink);border-color:var(--blue)}
+nav.kap a.locked{opacity:.45}
+section.ch{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+section.ch[hidden]{display:none}
+.chn{font-family:"Source Code Pro",monospace;font-size:.75rem;color:var(--muted)}
+h2{font-size:1.65rem;margin:4px 0 12px}
+h3{font-size:1.15rem;margin:18px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:1.08rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin:14px 0}
+.note{font-size:.82rem;color:var(--muted)}
+.ask{border-left:4px solid var(--red);background:var(--red-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.next{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+/* Zeitleiste */
+ol.time{list-style:none;margin:10px 0;padding:0;border-left:3px solid var(--blue)}
+ol.time li{position:relative;padding:0 0 14px 22px}
+ol.time li::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+ol.time li.key::before{background:var(--red);border-color:var(--red)}
+ol.time b.y{font-family:"Source Code Pro",monospace;color:var(--blue);margin-right:8px}
+/* Säulen */
+.temple{margin:10px 0 4px}
+.roof{height:58px;width:100%;background:var(--blue);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.roofwrap{position:relative;text-align:center}
+.roofwrap span{position:absolute;left:0;right:0;top:30px;color:var(--paper);font-weight:700;font-size:.85rem}
+:root[data-theme=dark] .roofwrap span{color:#0d1418}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0}
+.col{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--cc);border-radius:4px;padding:10px 8px;text-align:center;cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink)}
+.col.on{background:var(--paper2);outline:2px solid var(--cc)}
+.col b{font-size:.86rem;line-height:1.2;hyphens:auto}
+.col .num{font-size:.8rem;color:var(--muted)}
+.base{height:16px;background:var(--line);border-radius:3px}
+.detail dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}
+.detail dt{color:var(--muted);font-size:.88rem}
+.detail dd{margin:0}
+@media(max-width:600px){.cols{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.col{min-height:120px;padding:8px 3px}.col b{font-size:.68rem}.col .num{font-size:.66rem}.detail dl{grid-template-columns:minmax(0,1fr)}.detail dt{margin-top:6px}}
+/* Lohnzettel */
+.slip{font-family:"Source Code Pro",monospace;font-size:.86rem}
+.slip table{width:100%;border-collapse:collapse}
+.slip th,.slip td{padding:6px 4px;border-bottom:1px dashed var(--line);text-align:right;white-space:nowrap}
+.slip th:first-child,.slip td:first-child{text-align:left;white-space:normal}
+.slip th{white-space:normal}.slip{overflow-x:auto}
+@media(max-width:600px){.slip{font-size:.72rem}.slip th,.slip td{padding:5px 2px}}
+.slip tr.sum td{border-top:2px solid var(--ink);border-bottom:none;font-weight:600}
+.range{width:100%;accent-color:var(--blue);min-height:36px;touch-action:pan-y}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.big{font-family:"Source Code Pro",monospace;font-size:clamp(1.9rem,7vw,2.8rem);font-weight:600;color:var(--blue);line-height:1}
+.chk{display:flex;gap:8px;align-items:center;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.bar{height:24px;border-radius:4px;display:flex;overflow:hidden;background:var(--paper2);margin:8px 0}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:5px}
+/* Zuordnung, Quiz */
+.sort{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.opts{display:flex;flex-wrap:wrap;gap:5px}
+.opt{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:7px;padding:6px 10px;min-height:40px;cursor:pointer;font-size:.86rem}
+.opt.right{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.fb{grid-column:1/-1;font-size:.86rem;color:var(--muted)}
+.fb:empty{display:none}
+@media(max-width:600px){.item{grid-template-columns:minmax(0,1fr)}}
+/* Rentensimulator */
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:700px){.sim{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.92rem}
+.ctl label .num{font-weight:600;color:var(--blue);white-space:nowrap}
+.ctl small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35}
+.gauge{position:relative;height:30px;background:var(--paper2);border-radius:6px;margin:12px 0 26px}
+.gauge .fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:6px;transition:width .25s}
+.gauge .mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red)}
+.gauge .ml{position:absolute;top:34px;font-size:.72rem;color:var(--red);transform:translateX(-50%);white-space:nowrap;font-family:"Source Code Pro",monospace}
+.people{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;min-height:40px;margin:6px 0}
+.people svg{width:18px;height:30px;display:block}.people span{display:block}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){.gauge .fill{transition:none}}
+/* Haushalt */
+.hrow{display:grid;grid-template-columns:12em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:5px 0;font-size:.9rem}
+.hrow .track{background:var(--paper2);border-radius:4px;height:22px;overflow:hidden}
+.hrow .track i{display:block;height:100%;background:var(--c);width:0;transition:width .6s}
+.hrow .num{text-align:right;white-space:nowrap}
+@media(max-width:600px){.hrow{grid-template-columns:minmax(0,1fr) 5.6em;font-size:.84rem}.hrow .track{grid-column:1/-1;grid-row:2}}
+.guessout{font-weight:600}
+/* Kontroverse */
+.debate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:640px){.debate{grid-template-columns:minmax(0,1fr)}}
+.pos{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.pos h4{margin:0 0 6px;font-size:.95rem}
+.pos.a{border-top:5px solid var(--blue)}.pos.b{border-top:5px solid var(--red)}
+.pos ul{margin:0;padding-left:1.1em;font-size:.92rem}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 2px}
+.scale button{min-height:40px;border:1px solid var(--line);background:var(--paper2);border-radius:6px;cursor:pointer;color:var(--ink);font-size:.78rem;line-height:1.15;padding:4px}
+.scale button.on{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+:root[data-theme=dark] .scale button.on{color:#0d1418}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:.8rem;border-radius:999px;padding:3px 10px;background:var(--blue-soft);color:var(--ink)}
+details.teacher{margin:30px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+details.teacher summary{cursor:pointer;font-weight:700;min-height:32px}
+details.teacher li{margin-bottom:6px}
+footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+a{color:var(--blue)}
+.qq{margin:14px 0}
+.qq p{font-weight:600;margin-bottom:6px}
+.score{font-weight:700;font-size:1.1rem}
+.lk-off section.lk{display:none!important}
+.lk-off nav.kap a.lklink{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="kc">PoWi · Q2.5</div>
+    <h1>Der Sozialstaat</h1>
+    <p class="sub">Wer sichert uns gegen Krankheit, Arbeitslosigkeit und Alter ab, wer bezahlt das, und wie viel Sozialstaat ist gerecht?</p>
+  </div>
+  <div class="tools" id="toolbar">
+    <button class="btn" id="fsMinus" title="Schrift kleiner">A−</button>
+    <button class="btn" id="fsPlus" title="Schrift größer">A+</button>
+    <button class="btn" id="presBtn" title="Vollbild für die Präsentation, schaltet auf Hell">Präsentation</button>
+    <button class="btn" id="themeBtn" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+
+<nav class="kap" id="kapnav" aria-label="Kapitel"></nav>
+
+<section class="ch" id="k1" data-t="Geschichte">
+  <div class="chn">Kapitel 1</div>
+  <h2>Vom Fürsorgegedanken zum Sozialstaat</h2>
+  <p class="lead">Die Industrialisierung brachte Fabrikarbeit, Unfälle, Wohnungsnot und Altersarmut. Wer krank oder alt wurde, verlor sein Einkommen. Reichskanzler Otto von Bismarck führte deshalb ab 1883 die ersten Sozialversicherungen ein, auch um der erstarkenden Arbeiterbewegung den Wind aus den Segeln zu nehmen.</p>
+  <ol class="time">
+    <li class="key"><b class="y">1883</b>Krankenversicherung für Arbeiter</li>
+    <li class="key"><b class="y">1884</b>Unfallversicherung</li>
+    <li class="key"><b class="y">1889</b>Invaliditäts- und Altersversicherung (Rente ab 70)</li>
+    <li class="key"><b class="y">1927</b>Arbeitslosenversicherung</li>
+    <li><b class="y">1949</b>Das Grundgesetz macht Deutschland zum „sozialen Bundesstaat“ (Art. 20 Abs. 1 GG, Sozialstaatsprinzip)</li>
+    <li><b class="y">1957</b>Dynamische Rente: Die Renten folgen der Lohnentwicklung, finanziert im Umlageverfahren</li>
+    <li><b class="y">1961</b>Bundessozialhilfegesetz: Rechtsanspruch auf Hilfe zum Lebensunterhalt</li>
+    <li class="key"><b class="y">1995</b>Pflegeversicherung als fünfte Säule</li>
+    <li><b class="y">2005</b>„Hartz IV“: Arbeitslosenhilfe und Sozialhilfe für Erwerbsfähige werden zusammengelegt</li>
+    <li><b class="y">2015</b>Gesetzlicher Mindestlohn</li>
+    <li><b class="y">2023</b>Bürgergeld löst Hartz IV ab</li>
+    <li><b class="y">2026</b>Neue Grundsicherung: Grundsicherungsgeld ersetzt das Bürgergeld (seit 1. Juli 2026, schärfere Mitwirkungspflichten und Sanktionen)</li>
+  </ol>
+  <div class="ask"><b>Zum Nachdenken:</b> Ein Grundsatz zieht sich durch die ganze Geschichte. Sozialleistungen werden immer wieder ausgebaut und dann wieder auf ihre Kosten und Anreize hin überprüft. Woran könnte das liegen?</div>
+</section>
+
+<section class="ch" id="k2" data-t="Fünf Säulen" hidden>
+  <div class="chn">Kapitel 2</div>
+  <h2>Die fünf Säulen der Sozialversicherung</h2>
+  <p>Die Sozialversicherung ist das Kernstück des deutschen Sozialstaats. Sie ist eine Pflichtversicherung für Beschäftigte und wird überwiegend aus Beiträgen finanziert, die sich Arbeitnehmer und Arbeitgeber teilen. Tippe auf eine Säule.</p>
+  <div class="temple">
+    <div class="roofwrap"><div class="roof"></div><span>Soziale Sicherung</span></div>
+    <div class="cols" id="cols"></div>
+    <div class="base"></div>
+  </div>
+  <div class="card detail" id="saeuleDetail"><p class="note">Wähle eine Säule, um Träger, Beitrag und Leistungen zu sehen.</p></div>
+  <p class="note">Beitragssätze 2027, Stand Dezember 2026. Die Werte für die Pflegeversicherung hängen noch vom geplanten Pflegeneuordnungsgesetz ab.</p>
+</section>
+
+<section class="ch" id="k3" data-t="Lohnabrechnung" hidden>
+  <div class="chn">Kapitel 3</div>
+  <h2>Einstieg: Was vom Brutto übrig bleibt</h2>
+  <p>Lena macht eine Ausbildung zur Mechatronikerin und fängt danach mit einem Bruttogehalt von 3.500 € an. Wie viel davon fließt in die Sozialversicherung? Und was zahlt ihr Arbeitgeber zusätzlich?</p>
+  <div class="ask"><b>Erst schätzen:</b> Wie viel Prozent ihres Bruttolohns zahlt Lena selbst an die Sozialversicherung?</div>
+  <div class="card">
+    <div class="ctl"><label for="brutto">Bruttolohn im Monat <span class="num" id="bruttoOut"></span></label>
+      <input class="range" type="range" id="brutto" min="2000" max="10000" step="50" value="3500"></div>
+    <label class="chk"><input type="checkbox" id="kinderlos"> kinderlos und mindestens 23 Jahre alt (Zuschlag zur Pflegeversicherung)</label>
+    <div class="row" style="margin-top:8px"><button class="btn" id="slipShow">Lohnzettel aufdecken</button></div>
+    <div class="slip" id="slip" hidden></div>
+  </div>
+  <p class="note">Vereinfacht: ohne Lohnsteuer, ohne Minijob und Übergangsbereich, durchschnittlicher Zusatzbeitrag der Krankenkassen von 2,9 %. Die Unfallversicherung zahlt der Arbeitgeber allein, die Höhe hängt von der Branche ab. Beitragsbemessungsgrenzen 2027: 6.375 € (Kranken, Pflege) und 8.850 € (Rente, Arbeitslosigkeit) im Monat.</p>
+</section>
+
+<section class="ch" id="k4" data-t="Prinzipien" hidden>
+  <div class="chn">Kapitel 4</div>
+  <h2>Drei Prinzipien der sozialen Sicherung</h2>
+  <div class="debate">
+    <div class="pos a"><h4>Versicherungsprinzip</h4><p class="note" style="color:inherit">Wer Beiträge gezahlt hat, erwirbt einen Anspruch. Die Leistung richtet sich oft nach den eingezahlten Beiträgen. Beispiel: Rente, Arbeitslosengeld.</p></div>
+    <div class="pos b"><h4>Versorgungsprinzip</h4><p class="note" style="color:inherit">Der Staat leistet aus Steuern für besondere Leistungen oder Opfer für die Allgemeinheit, ohne dass vorher Beiträge gezahlt wurden. Beispiel: Beamtenpension, Kindergeld, Versorgung von Kriegs- und Gewaltopfern.</p></div>
+    <div class="pos" style="border-top:5px solid var(--c3);grid-column:1/-1"><h4>Fürsorgeprinzip</h4><p class="note" style="color:inherit">Wer in Not ist und sich nicht selbst helfen kann, bekommt aus Steuermitteln Hilfe nach seinem Bedarf, nachrangig zu eigenem Einkommen und Vermögen (Subsidiarität). Beispiel: Grundsicherungsgeld, Sozialhilfe.</p></div>
+  </div>
+  <h3>Ordne zu</h3>
+  <div class="sort" id="sort"></div>
+  <p class="note" id="sortScore"></p>
+  <p>Zwei weitere Leitideen tragen das System: <b>Solidarität</b> (die Starken stützen die Schwachen, Gesunde die Kranken, Junge die Alten) und <b>Subsidiarität</b> (zuerst hilft man sich selbst und die kleinere Gemeinschaft, erst dann der Staat).</p>
+</section>
+
+<section class="ch" id="k5" data-t="Rentensimulator" hidden>
+  <div class="chn">Kapitel 5 · Labor</div>
+  <h2>Rentensimulator: der Generationenvertrag</h2>
+  <p>Die gesetzliche Rente funktioniert im <b>Umlageverfahren</b>: Die Beiträge der heute Beschäftigten werden sofort als Renten ausgezahlt. Es wird nichts angespart. Den Rest steuert der Bund über den Bundeszuschuss aus Steuern bei.</p>
+  <div class="ask"><b>Vermutung:</b> Heute kommen auf eine Rente rund zwei Beitragszahler. Was passiert mit dem Beitragssatz, wenn es nur noch 1,5 sind und das Rentenniveau gleich bleiben soll?</div>
+  <div class="card sim">
+    <div>
+      <div class="ctl"><label for="q">Beitragszahler je Rente <span class="num" id="qOut"></span></label>
+        <input class="range" type="range" id="q" min="1" max="4" step="0.05" value="2">
+        <small>steigt, wenn mehr Menschen arbeiten oder später in Rente gehen</small></div>
+      <div class="ctl"><label for="n">Rentenniveau <span class="num" id="nOut"></span></label>
+        <input class="range" type="range" id="n" min="40" max="55" step="0.1" value="48">
+        <small>Standardrente im Verhältnis zum Durchschnittslohn (vor Steuern)</small></div>
+      <div class="ctl"><label for="z">Anteil des Bundeszuschusses an den Rentenausgaben <span class="num" id="zOut"></span></label>
+        <input class="range" type="range" id="z" min="0" max="45" step="0.5" value="22.5">
+        <small>Geld aus dem Bundeshaushalt, also aus Steuern</small></div>
+      <div class="presets"><button class="btn" data-p="heute">Heute</button><button class="btn" data-p="2040">2040, geltendes Recht</button><button class="btn" data-p="2040h">2040 mit Haltelinie 48 %</button></div>
+    </div>
+    <div>
+      <div class="note">nötiger Beitragssatz</div>
+      <div class="big" id="bOut"></div>
+      <div class="gauge" id="gauge"><div class="fill" id="gFill"></div><div class="mark" style="left:62%"></div><div class="ml" style="left:62%">heute 18,6 %</div></div>
+      <div class="note">Beitragszahler (blau) je Rente (rot)</div>
+      <div class="people" id="people" aria-hidden="true"></div>
+      <p id="simText" style="font-size:.92rem"></p>
+    </div>
+  </div>
+  <p class="note">Vereinfachtes Modell: Beitragssatz = (1 − Zuschussanteil) × Rentenniveau ÷ Beitragszahler je Rente. Es ist so eingestellt, dass es die Werte des Rentenversicherungsberichts 2026 trifft (18,6 % im Jahr 2027, rund 21 % im Jahr 2040 bei einem Rentenniveau von 46,4 %). Die Haltelinie von 48 % gilt nach geltendem Recht bis 2031.</p>
+  <h3>Die Stellschrauben</h3>
+  <p>Wenn die Zahl der Beitragszahler je Rente sinkt, bleiben drei Möglichkeiten: höhere Beiträge (belastet die Jungen und die Lohnkosten), ein niedrigeres Rentenniveau (belastet die Rentner) oder mehr Steuergeld (belastet den Bundeshaushalt). Eine vierte Schraube ist die Zahl der Beitragszahler selbst: späterer Renteneintritt, mehr Erwerbstätigkeit von Frauen und Älteren, Zuwanderung in Arbeit.</p>
+</section>
+
+<section class="ch" id="k6" data-t="Bundeshaushalt" hidden>
+  <div class="chn">Kapitel 6 · Labor</div>
+  <h2>Wohin fließt das Geld des Bundes?</h2>
+  <p>Der Bundestag hat am 27. November 2026 den Haushalt für 2027 beschlossen: Ausgaben von <span class="num">555,9</span> Mrd. €. Davon werden <span class="num">123,0</span> Mrd. € über neue Kredite finanziert (Nettokreditaufnahme), der Rest vor allem über Steuern.</p>
+  <div class="card">
+    <div class="ask" style="margin-top:0"><b>Erst schätzen:</b> Welcher Anteil des Bundeshaushalts entfällt auf das Ministerium für Arbeit und Soziales?</div>
+    <div class="ctl"><label for="guess">Meine Schätzung <span class="num guessout" id="guessOut"></span></label>
+      <input class="range" type="range" id="guess" min="0" max="80" step="1" value="20"></div>
+    <button class="btn primary" id="hhShow">Auflösen</button>
+    <div id="hh" hidden style="margin-top:16px"></div>
+  </div>
+  <div id="hh2" hidden>
+    <h3>Ein Blick in den Einzelplan 11 (Arbeit und Soziales)</h3>
+    <div class="card" id="ep11"></div>
+    <p>Der größte Posten sind die Zuschüsse an die Rentenversicherung. Sie sind der Grund, warum der Bundeshaushalt so stark von der Rentenpolitik abhängt: Jede Entscheidung über Rentenniveau oder Renteneintrittsalter verändert auch die Steuerlast.</p>
+    <p>Zum Vergleich: Der Bundeshaushalt ist nur ein Teil der Sozialausgaben. Das gesamte <b>Sozialbudget</b> aller Sozialversicherungen, Länder und Kommunen lag 2025 bei rund <span class="num">1.431</span> Mrd. €, das sind 32 % der Wirtschaftsleistung (BIP). Etwa zwei Drittel stammen aus Beiträgen, ein Drittel aus staatlichen Mitteln.</p>
+  </div>
+  <p class="note">Quellen: Deutscher Bundestag, Haushaltsgesetz 2027 (3. Lesung, 27.11.2026) und Haushaltsausschuss (hib 942/2026); Zinsausgaben nach Regierungsentwurf; BMAS, Sozialbudget 2025.</p>
+</section>
+
+<section class="ch" id="k7" data-t="Kontroverse" hidden>
+  <div class="chn">Kapitel 7</div>
+  <h2>Kontroversen: Was ist gerechte Sozialpolitik?</h2>
+  <p>Hinter dem Streit über Sozialleistungen stehen unterschiedliche Vorstellungen von Gerechtigkeit:</p>
+  <div class="tags"><span class="tag"><b>Leistungsgerechtigkeit:</b> wer mehr leistet, soll mehr bekommen</span><span class="tag"><b>Bedarfsgerechtigkeit:</b> jeder bekommt, was er zum Leben braucht</span><span class="tag"><b>Chancengerechtigkeit:</b> gleiche Startbedingungen für alle</span><span class="tag"><b>Generationengerechtigkeit:</b> keine Generation wird übermäßig belastet</span></div>
+  <div id="debates"></div>
+</section>
+
+<section class="ch lk" id="k8" data-t="LK: Staatsschulden" hidden>
+  <div class="chn">Kapitel 8 · Leistungskurs</div>
+  <h2>Grenzen der Finanzierung: Schuldenbremse und Staatsverschuldung</h2>
+  <p>Mehr Sozialleistungen lassen sich über höhere Beiträge, höhere Steuern oder neue Schulden finanzieren. Für Schulden gelten Regeln auf nationaler und europäischer Ebene.</p>
+  <div class="debate">
+    <div class="pos a"><h4>Schuldenbremse (Art. 109, 115 GG)</h4><ul>
+      <li>Der Bund darf strukturell höchstens 0,35 % des BIP neue Schulden aufnehmen, die Länder zusammen seit der Grundgesetzänderung 2025 ebenfalls 0,35 % (vorher gar keine).</li>
+      <li>Hinzu kommt eine Konjunkturkomponente: in Abschwüngen mehr, in Aufschwüngen weniger Kredite.</li>
+      <li>Ausnahme bei Naturkatastrophen und außergewöhnlichen Notsituationen.</li>
+      <li>Seit der Grundgesetzänderung 2025 sind Verteidigungsausgaben über 1 % des BIP ausgenommen; dazu kommt ein Sondervermögen von 500 Mrd. € für Infrastruktur und Klimaneutralität über zwölf Jahre.</li></ul></div>
+    <div class="pos b"><h4>Europäische Fiskalregeln</h4><ul>
+      <li>Maastricht-Kriterien: Haushaltsdefizit höchstens 3 % und Schuldenstand höchstens 60 % des BIP.</li>
+      <li>Seit der Reform 2024 vereinbart jeder Staat einen mehrjährigen Ausgabenpfad mit der EU-Kommission.</li>
+      <li>Bei Verstößen droht ein Defizitverfahren.</li>
+      <li>Deutschlands Schuldenstand liegt über 60 % des BIP, im EU-Vergleich aber im Mittelfeld (Italien und Griechenland deutlich höher).</li></ul></div>
+  </div>
+  <div class="card">
+    <b>Rechenbeispiel:</b> Im Haushalt 2027 beträgt die Nettokreditaufnahme <span class="num">123,0</span> Mrd. €, die Zinsausgaben liegen bei rund <span class="num">42</span> Mrd. €. Jeder Euro für Zinsen fehlt für andere Aufgaben, auch für soziale.
+  </div>
+  <div class="ask"><b>Erörtere:</b> Sind Schulden für soziale Leistungen eine Belastung künftiger Generationen, oder sind Schulden für Bildung und Infrastruktur sogar ein Gewinn für sie?</div>
+</section>
+
+<section class="ch" id="k9" data-t="Quiz" hidden>
+  <div class="chn">Kapitel 9 · Sicherung</div>
+  <h2>Quiz</h2>
+  <div id="quiz"></div>
+  <p class="score" id="quizScore"></p>
+</section>
+
+<div class="next">
+  <button class="btn primary" id="nextBtn">Nächster Schritt</button>
+  <button class="btn" id="allBtn">Alles zeigen</button>
+  <label class="chk" style="margin-left:auto"><input type="checkbox" id="lkBox"> Leistungskurs-Kapitel zeigen</label>
+</div>
+
+<details class="teacher">
+  <summary>Hinweise für Lehrkräfte</summary>
+  <ul>
+    <li><b>Einbettung:</b> KCGO Politik und Wirtschaft (Fassung vom 21.04.2026), Themenfeld Q2.5 „Kontroversen um gerechte Sozialpolitik und Probleme der Staatsfinanzierung“. Grundlegendes Niveau: Entwicklung sozialpolitischer Forderungen und sozialstaatlicher Leistungen (Kapitel 1, 2, 4, 7), Möglichkeiten und Grenzen steuerfinanzierter Sozialpolitik (Kapitel 5, 6, 7), Analyse der Struktur der Einnahmen und Ausgaben des Bundeshaushaltes (Kapitel 6). Erhöhtes Niveau: Staatsverschuldung und Schuldengrenzen im europäischen Vergleich (Kapitel 8, über „Leistungskurs-Kapitel zeigen“).</li>
+    <li><b>Fachkategorien:</b> Anreize und Restriktionen durch Staatseingriffe, Ziele und Zielkonflikte, Interessen und Bedürfnisse, Knappheit, Konflikte, Gewordenheit, Alternativen. Der KCGO hebt für Q2 konkurrierende Gerechtigkeitsbegriffe hervor (Kapitel 7).</li>
+    <li><b>Anknüpfung:</b> Q2.1 (Soziale Marktwirtschaft), Q2.4 (Arbeitsmarkt), Q1.5 (Fallanalyse Sozialpolitik, Interessenverbände).</li>
+    <li><b>Rentensimulator:</b> Das Modell bildet das Umlageverfahren stark vereinfacht ab (keine Rücklage, keine Unterscheidung von Standard- und Durchschnittsrente, Rentenniveau vor Steuern). Es ist auf die Werte des Rentenversicherungsberichts 2026 kalibriert. Gut geeignet für die Frage, welche Gruppe welche Stellschraube bevorzugt.</li>
+    <li><b>Zahlenstand:</b> Dezember 2026. Beitragssätze 2027 teils noch vorläufig (Pflege: Pflegeneuordnungsgesetz). Regelsatz Grundsicherungsgeld 2027 für Alleinstehende 563 € (Nullrunde).</li>
+  </ul>
+</details>
+<footer><span>Verantwortlich: S. Thel</span><span>Zahlen: Bundestag, Bundesregierung, BMAS, Deutsche Rentenversicherung; Stand Dezember 2026</span></footer>
+</div>
+
+<script>
+{
+const de=(x,d=0)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const root=document.documentElement;
+/* Anzeige: Schriftgröße und Hell/Dunkel, nur lokal gespeichert */
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let fs=+store.get('sozialstaat-fs')||19;
+const applyFs=()=>{root.style.fontSize=fs+'px';store.set('sozialstaat-fs',fs)};
+document.getElementById('fsMinus').onclick=()=>{fs=Math.max(14,fs-1);applyFs()};
+document.getElementById('fsPlus').onclick=()=>{fs=Math.min(28,fs+1);applyFs()};
+applyFs();
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const themeBtn=document.getElementById('themeBtn');
+const curDark=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':mq.matches};
+const paint=()=>{if(!root.getAttribute('data-theme'))root.setAttribute('data-theme',mq.matches?'dark':'light');const d=curDark();themeBtn.textContent=d?'Hell':'Dunkel';themeBtn.setAttribute('aria-pressed',d)};
+const saved=store.get('sozialstaat-theme');if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
+mq.addEventListener('change',()=>{if(!store.get('sozialstaat-theme')){root.removeAttribute('data-theme');paint()}});
+themeBtn.onclick=()=>{const t=curDark()?'light':'dark';root.setAttribute('data-theme',t);store.set('sozialstaat-theme',t);paint()};
+document.getElementById('presBtn').onclick=async()=>{root.setAttribute('data-theme','light');paint();try{if(!document.fullscreenElement)await root.requestFullscreen();else await document.exitFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){root.setAttribute('data-theme','light');paint()}});
+paint();
+
+/* Kapitel */
+const secs=[...document.querySelectorAll('section.ch')];
+const nav=document.getElementById('kapnav');
+const lkBox=document.getElementById('lkBox');
+const vis=()=>secs.filter(s=>!s.classList.contains('lk')||lkBox.checked);
+nav.innerHTML=secs.map((s,i)=>`<a href="#${s.id}" class="${s.classList.contains('lk')?'lklink':''}">${i+1} ${s.dataset.t}</a>`).join('');
+const navUpd=()=>{[...nav.children].forEach((a,i)=>{a.classList.toggle('locked',secs[i].hidden)})};
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const s=document.querySelector(a.getAttribute('href'));if(s.hidden){e.preventDefault();showUpTo(s)}});
+function showUpTo(t){for(const s of vis()){s.hidden=false;if(s===t)break}navUpd();upd();t.scrollIntoView({behavior:'smooth'})}
+const nextBtn=document.getElementById('nextBtn');
+function upd(){const n=vis().find(s=>s.hidden);nextBtn.disabled=!n;nextBtn.style.opacity=n?1:.5}
+nextBtn.onclick=()=>{const n=vis().find(s=>s.hidden);if(n){n.hidden=false;navUpd();upd();n.scrollIntoView({behavior:'smooth'})}};
+document.getElementById('allBtn').onclick=()=>{vis().forEach(s=>s.hidden=false);navUpd();upd()};
+const lkApply=()=>{document.body.classList.toggle('lk-off',!lkBox.checked);upd()};
+lkBox.onchange=()=>{const k8=document.getElementById('k8');if(lkBox.checked&&!document.getElementById('k9').hidden)k8.hidden=false;lkApply();navUpd()};
+lkApply();navUpd();
+
+/* Säulen */
+const S=[
+ {n:'Kranken­versicherung',y:1883,c:'var(--c1)',rate:'14,6 % + Zusatzbeitrag (Durchschnitt 2027: 2,9 %)',split:'je zur Hälfte Arbeitnehmer und Arbeitgeber',tr:'Gesetzliche Krankenkassen (z. B. AOK, TK, Barmer)',l:'Arztbesuche, Krankenhaus, Medikamente, Krankengeld ab der 7. Woche, Vorsorge. Familienangehörige ohne eigenes Einkommen sind kostenlos mitversichert.'},
+ {n:'Unfall&shy;versicherung',y:1884,c:'var(--c3)',rate:'je nach Branche und Unfallrisiko',split:'allein der Arbeitgeber',tr:'Berufsgenossenschaften, Unfallkassen',l:'Heilbehandlung und Rente nach Arbeits- und Wegeunfällen sowie bei Berufskrankheiten, Prävention. Auch Schülerinnen und Schüler sind auf dem Schulweg versichert.'},
+ {n:'Renten­versicherung',y:1889,c:'var(--c2)',rate:'18,6 %',split:'je zur Hälfte (9,3 %)',tr:'Deutsche Rentenversicherung',l:'Altersrente, Erwerbsminderungsrente, Hinterbliebenenrente, Rehabilitation. Finanziert im Umlageverfahren mit einem Bundeszuschuss von rund 100 Mrd. € im Jahr.'},
+ {n:'Arbeits­losen­versicherung',y:1927,c:'var(--c4)',rate:'2,6 %',split:'je zur Hälfte (1,3 %)',tr:'Bundesagentur für Arbeit',l:'Arbeitslosengeld (60 % des letzten Nettolohns, mit Kind 67 %, meist 12 Monate), Arbeitsvermittlung, Weiterbildung, Kurzarbeitergeld.'},
+ {n:'Pflege­versicherung',y:1995,c:'var(--c5)',rate:'3,6 % (Zuschlag für Kinderlose ab 23: 0,6 %, Erhöhung geplant)',split:'je zur Hälfte, den Zuschlag trägt der Arbeitnehmer allein',tr:'Pflegekassen (bei den Krankenkassen)',l:'Pflegegeld oder Sachleistungen je nach Pflegegrad, Zuschüsse zur Heimpflege. Sie deckt nur einen Teil der Kosten („Teilkasko“).'}
+];
+const cols=document.getElementById('cols'),det=document.getElementById('saeuleDetail');
+cols.innerHTML=S.map((s,i)=>`<button class="col" style="--cc:${s.c}" data-i="${i}"><span class="num">${s.y}</span><b>${s.n}</b><span class="num">${s.rate.split(' ')[0]==='je'?'Branche':s.rate.split(' ')[0]+' %'}</span></button>`).join('');
+cols.onclick=e=>{const b=e.target.closest('.col');if(!b)return;[...cols.children].forEach(c=>c.classList.toggle('on',c===b));const s=S[b.dataset.i];
+ det.innerHTML=`<h3 style="margin-top:0">${s.n.replace(/\u00ad|&shy;/g,'')} (seit ${s.y})</h3><dl><dt>Träger</dt><dd>${s.tr}</dd><dt>Beitragssatz 2027</dt><dd>${s.rate}</dd><dt>Wer zahlt?</dt><dd>${s.split}</dd><dt>Leistungen</dt><dd>${s.l}</dd></dl>`};
+
+/* Lohnzettel */
+const br=document.getElementById('brutto'),kl=document.getElementById('kinderlos'),slip=document.getElementById('slip');
+function lohn(){const b=+br.value;document.getElementById('bruttoOut').textContent=de(b)+' €';
+ const kv=Math.min(b,6375),rv=Math.min(b,8850);
+ const z=[['Krankenversicherung',kv*0.0875,kv*0.0875,'var(--c1)'],['Pflegeversicherung',kv*(0.018+(kl.checked?0.006:0)),kv*0.018,'var(--c5)'],['Rentenversicherung',rv*0.093,rv*0.093,'var(--c2)'],['Arbeitslosenversicherung',rv*0.013,rv*0.013,'var(--c4)']];
+ const an=z.reduce((s,r)=>s+r[1],0),ag=z.reduce((s,r)=>s+r[2],0);
+ slip.innerHTML=`<table><thead><tr><th>Lohnzettel</th><th>Arbeitnehmer</th><th>Arbeitgeber</th></tr></thead><tbody>${z.map(r=>`<tr><td>${r[0]}</td><td>${de(r[1],2)} €</td><td>${de(r[2],2)} €</td></tr>`).join('')}<tr><td>Unfallversicherung</td><td>0,00 €</td><td>nach Branche</td></tr><tr class="sum"><td>Summe Sozialabgaben</td><td>${de(an,2)} €</td><td>${de(ag,2)} €</td></tr></tbody></table>
+ <p style="margin:12px 0 4px">Lena zahlt <b>${de(an/b*100,1)} %</b> ihres Bruttolohns an die Sozialversicherung. Der Arbeitgeber zahlt noch einmal ${de(ag,0)} € dazu, ihre Stelle kostet ihn also mindestens ${de(b+ag,0)} € im Monat. Netto vor Steuern bleiben ${de(b-an,0)} €.</p>
+ <div class="bar" title="Verteilung des Arbeitnehmeranteils">${z.map(r=>`<i style="width:${r[1]/an*100}%;background:${r[3]}"></i>`).join('')}</div>
+ <div class="legend">${z.map(r=>`<span style="--k:${r[3]}">${r[0]}</span>`).join('')}</div>${b>6375?'<p class="note" style="margin-top:8px">Über der Beitragsbemessungsgrenze steigen die Beiträge nicht weiter. Wer sehr gut verdient, zahlt daher anteilig weniger.</p>':''}`}
+br.oninput=lohn;kl.onchange=lohn;lohn();
+document.getElementById('slipShow').onclick=e=>{slip.hidden=!slip.hidden;e.target.textContent=slip.hidden?'Lohnzettel aufdecken':'Lohnzettel verbergen'};
+
+/* Prinzipien zuordnen */
+const P=['Versicherung','Versorgung','Fürsorge'];
+const SO=[['Altersrente einer Industriekauffrau',0,'Sie hat jahrzehntelang Beiträge gezahlt, die Höhe richtet sich nach ihren Entgeltpunkten.'],['Pension einer verbeamteten Lehrerin',1,'Beamte zahlen keine Rentenbeiträge, der Staat versorgt sie aus Steuern.'],['Grundsicherungsgeld für einen Langzeitarbeitslosen',2,'Steuerfinanziert, nach Bedarf, erst wenn eigenes Vermögen und Einkommen nicht reichen.'],['Arbeitslosengeld nach einer Kündigung',0,'Anspruch durch Beiträge zur Arbeitslosenversicherung.'],['Kindergeld',1,'Steuerfinanzierte Leistung für alle Familien, ohne Beiträge und ohne Bedürftigkeitsprüfung.'],['Grundsicherung im Alter bei sehr kleiner Rente',2,'Aufstockung aus Steuern, nur bei Bedürftigkeit.'],['Krankengeld nach sechs Wochen Krankheit',0,'Leistung der Krankenversicherung aufgrund von Beiträgen.'],['Entschädigung für Opfer einer Gewalttat',1,'Die Gemeinschaft steht für Opfer ein (Soziales Entschädigungsrecht).'],['Sozialhilfe für eine Person, die nicht arbeiten kann',2,'Letztes Netz des Sozialstaats, nach Bedarf.']];
+const sort=document.getElementById('sort');let sOk=0,sDone=0;
+sort.innerHTML=SO.map((s,i)=>`<div class="item" data-i="${i}"><span>${s[0]}</span><span class="opts">${P.map((p,j)=>`<button class="opt" data-j="${j}">${p}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
+sort.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const it=b.closest('.item');if(it.dataset.done)return;const s=SO[it.dataset.i],j=+b.dataset.j;
+ it.dataset.done=1;sDone++;if(j===s[1])sOk++;else b.classList.add('wrong');it.querySelectorAll('.opt')[s[1]].classList.add('right');
+ it.querySelector('.fb').textContent=(j===s[1]?'Richtig. ':'Nicht ganz. ')+s[2];
+ document.getElementById('sortScore').textContent=`${sOk} von ${sDone} richtig zugeordnet`+(sDone===SO.length?'.':` (noch ${SO.length-sDone} offen)`)};
+
+/* Rentensimulator */
+const q=document.getElementById('q'),n=document.getElementById('n'),z=document.getElementById('z');
+const pre={heute:[2,48,22.5],'2040':[1.7,46.4,22.5],'2040h':[1.7,48,22.5]};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=pre[b.dataset.p];q.value=p[0];n.value=p[1];z.value=p[2];sim()});
+const person=c=>`<svg viewBox="0 0 18 30"><circle cx="9" cy="6" r="5" fill="${c}"/><path d="M2 30v-12a7 7 0 0 1 14 0v12z" fill="${c}"/></svg>`;
+function sim(){const Q=+q.value,N=+n.value,Z=+z.value;const b=(1-Z/100)*N/Q;
+ document.getElementById('qOut').textContent=de(Q,2).replace(/0$/,'');
+ document.getElementById('nOut').textContent=de(N,1)+' %';
+ document.getElementById('zOut').textContent=de(Z,1)+' %';
+ document.getElementById('bOut').textContent=de(b,1)+' %';
+ document.getElementById('gFill').style.width=Math.min(100,b/30*100)+'%';
+ document.getElementById('gFill').style.background=b>22?'var(--red)':'var(--blue)';
+ let h=person('var(--red)')+'<span style="width:10px"></span>';const f=Math.floor(Q+1e-9),r=Q-f;
+ for(let i=0;i<f;i++)h+=person('var(--blue)');if(r>0.05)h+=`<span style="opacity:${(0.25+r*0.6).toFixed(2)}">${person('var(--blue)')}</span>`;
+ document.getElementById('people').innerHTML=h;
+ const an=b/200*3500;
+ document.getElementById('simText').innerHTML=`Bei einem Bruttolohn von 3.500 € zahlt Lena dann <b>${de(an,0)} €</b> Rentenbeitrag im Monat (heute ${de(3500*0.093,0)} €). Der Bund trägt ${de(Z,1)} % der Rentenausgaben aus Steuern.`}
+[q,n,z].forEach(x=>x.oninput=sim);sim();
+
+/* Bundeshaushalt 2027 */
+const H=[['Arbeit und Soziales',203.29,'var(--c2)'],['Verteidigung',109.75,'var(--c1)'],['Zinsen für die Bundesschuld (rund)',41.9,'var(--c3)'],['Verkehr',25.3,'var(--c4)'],['Forschung (rund)',22,'var(--c5)'],['Entwicklung',9.6,'var(--c4)'],['Wohnen und Bau',7.9,'var(--c4)'],['Wirtschaft',5.6,'var(--c4)']];
+const tot=555.94;H.push(['alle übrigen Bereiche',tot-H.reduce((s,r)=>s+r[1],0),'var(--muted)']);
+const g=document.getElementById('guess');g.oninput=()=>document.getElementById('guessOut').textContent=g.value+' %';g.oninput();
+const rows=(arr,max)=>arr.map(r=>`<div class="hrow"><span>${r[0]}</span><span class="track"><i style="--c:${r[2]}" data-w="${r[1]/max*100}"></i></span><span class="num">${de(r[1],1)} Mrd. €</span></div>`).join('');
+document.getElementById('hhShow').onclick=e=>{const hh=document.getElementById('hh');const real=203.29/tot*100;
+ hh.innerHTML=`<p>Tatsächlich sind es <b>${de(real,1)} %</b>, also gut ein Drittel. Deine Schätzung: ${g.value} %. ${Math.abs(real-g.value)<=5?'Sehr gut geschätzt!':g.value<real?'Viele unterschätzen den Anteil.':'Etwas zu hoch geschätzt.'}</p>`+rows(H,H[0][1])+'<p class="note" style="margin-top:8px">Ausgaben des Bundes 2027 in Mrd. €, Summe 555,9 Mrd. €</p>';
+ hh.hidden=false;document.getElementById('hh2').hidden=false;e.target.hidden=true;
+ const E=[['Zuschüsse an die Rentenversicherung',66.74+31.99+4.58+1.75,'var(--c2)'],['Grundsicherungsgeld',26.64,'var(--c3)'],['Grundsicherung im Alter und bei Erwerbsminderung',13.06,'var(--c3)'],['Wohn- und Heizkosten in der Grundsicherung (Bundesanteil)',12.9,'var(--c3)'],['Darlehen an die Bundesagentur für Arbeit',8.2,'var(--c4)'],['Verwaltung der Jobcenter',5.25,'var(--c4)'],['Eingliederung in Arbeit',4.7,'var(--c4)']];
+ E.push(['Sonstiges',203.29-E.reduce((s,r)=>s+r[1],0),'var(--muted)']);
+ document.getElementById('ep11').innerHTML=rows(E,E[0][1])+'<p class="note" style="margin-top:8px">Einzelplan 11, Haushalt 2027, Summe 203,3 Mrd. €. Rentenzuschüsse: allgemeiner und zusätzlicher Bundeszuschuss, Knappschaft, Erstattungen.</p>';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.hrow i').forEach(i=>i.style.width=i.dataset.w+'%')))};
+
+/* Kontroversen */
+const D=[
+ {t:'Soll das Rentenniveau dauerhaft bei 48 % gehalten werden?',a:['Ja, Haltelinie verlängern',['Wer jahrzehntelang eingezahlt hat, muss sich auf eine angemessene Rente verlassen können (Leistungsgerechtigkeit).','Ein sinkendes Niveau führt zu mehr Altersarmut und damit zu mehr Grundsicherung aus Steuern.','Vertreten z. B. von Gewerkschaften und Sozialverbänden.']],b:['Nein, Lasten fair verteilen',['Ein festes Niveau treibt Beitragssatz und Bundeszuschuss, die Lasten tragen allein die Jüngeren (Generationengerechtigkeit).','Höhere Lohnnebenkosten schaden Arbeitsplätzen und Wettbewerbsfähigkeit.','Vorschläge: Rentenalter an die Lebenserwartung koppeln, mehr private und betriebliche Vorsorge. Vertreten z. B. von Arbeitgeberverbänden und Teilen der Ökonomie.']]},
+ {t:'Mehr Druck oder mehr Unterstützung in der Grundsicherung?',a:['Fördern und Fordern mit Sanktionen',['Wer arbeiten kann, soll arbeiten; die Allgemeinheit finanziert die Leistung (Leistungsgerechtigkeit).','Sanktionen und Vermittlungsvorrang sollen schneller in Arbeit führen.','Arbeit muss sich lohnen: Abstand zwischen Lohn und Grundsicherung.']],b:['Existenzminimum sichern, Ursachen bekämpfen',['Das Bundesverfassungsgericht hat 2019 entschieden: Das Existenzminimum ist garantiert, harte Kürzungen sind nur eng begrenzt zulässig (Bedarfsgerechtigkeit).','Viele Leistungsbeziehende sind krank, alleinerziehend oder Kinder.','Bildung, Qualifizierung und Kinderbetreuung helfen mehr als Strafen (Chancengerechtigkeit).']]},
+ {t:'Sozialstaat stärker über Steuern statt über Beiträge finanzieren?',a:['Ja, mehr Steuerfinanzierung',['Versicherungsfremde Leistungen (z. B. Mütterrente) sind Aufgabe der ganzen Gesellschaft, nicht nur der Beitragszahler.','Steuern belasten auch Beamte, Selbstständige und Kapitaleinkommen; Beiträge enden an der Bemessungsgrenze.','Niedrigere Beiträge senken die Arbeitskosten.']],b:['Nein, Grenzen der Steuerfinanzierung',['Der Bundeshaushalt ist schon stark gebunden: Über ein Drittel geht in Arbeit und Soziales.','Steuermittel konkurrieren mit Bildung, Infrastruktur, Verteidigung; Schuldenbremse begrenzt neue Kredite.','Beiträge schaffen Eigentumsansprüche, die vor politischen Kürzungen geschützt sind (Äquivalenzprinzip).']]}
+];
+const L=['Position A','eher Position A','unentschieden','eher Position B','Position B'];
+document.getElementById('debates').innerHTML=D.map((d,i)=>`<div class="card"><h3 style="margin-top:0">${d.t}</h3><div class="debate"><div class="pos a"><h4>A: ${d.a[0]}</h4><ul>${d.a[1].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="pos b"><h4>B: ${d.b[0]}</h4><ul>${d.b[1].map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div class="note" style="margin-top:10px">Mein Urteil: Welcher Position stimmst du eher zu?</div><div class="scale" data-i="${i}">${['A','eher A','offen','eher B','B'].map((l,j)=>`<button data-j="${j}" title="${L[j]}">${l}</button>`).join('')}</div></div>`).join('');
+document.getElementById('debates').onclick=e=>{const b=e.target.closest('.scale button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b))};
+
+/* Quiz */
+const Qz=[
+ ['Wer führte die ersten Sozialversicherungen in Deutschland ein?',['Otto von Bismarck','Ludwig Erhard','Konrad Adenauer'],0],
+ ['Welche Säule der Sozialversicherung zahlt allein der Arbeitgeber?',['Pflegeversicherung','Unfallversicherung','Arbeitslosenversicherung'],1],
+ ['Was bedeutet Umlageverfahren in der Rentenversicherung?',['Jeder spart für die eigene Rente an.','Die Beiträge der Beschäftigten werden direkt an die heutigen Rentner ausgezahlt.','Die Rente wird nur aus Steuern bezahlt.'],1],
+ ['Nach welchem Prinzip wird das Grundsicherungsgeld gezahlt?',['Versicherungsprinzip','Versorgungsprinzip','Fürsorgeprinzip'],2],
+ ['Wo ist das Sozialstaatsprinzip verankert?',['Art. 1 GG','Art. 20 GG','im Sozialgesetzbuch, nicht im Grundgesetz'],1],
+ ['Etwa welcher Anteil des Bundeshaushalts 2027 entfällt auf Arbeit und Soziales?',['rund ein Zehntel','rund ein Drittel','rund zwei Drittel'],1],
+ ['Was passiert im Rentensimulator, wenn weniger Beitragszahler auf eine Rente kommen und das Rentenniveau gleich bleibt?',['Der Beitragssatz oder der Bundeszuschuss muss steigen.','Nichts, die Rente ist angespart.','Der Beitragssatz sinkt.'],0],
+ ['Welcher Gerechtigkeitsbegriff steht hinter der Forderung, keine Generation übermäßig zu belasten?',['Bedarfsgerechtigkeit','Generationengerechtigkeit','Leistungsgerechtigkeit'],1]
+];
+let qOk=0,qDone=0;
+document.getElementById('quiz').innerHTML=Qz.map((x,i)=>`<div class="qq item" data-i="${i}" style="grid-template-columns:minmax(0,1fr)"><p style="margin:0">${i+1}. ${x[0]}</p><span class="opts">${x[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
+document.getElementById('quiz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const it=b.closest('.qq');if(it.dataset.done)return;const x=Qz[it.dataset.i],j=+b.dataset.j;it.dataset.done=1;qDone++;
+ if(j===x[2]){qOk++;b.classList.add('right');it.querySelector('.fb').textContent='Richtig.'}else{b.classList.add('wrong');it.querySelectorAll('.opt')[x[2]].classList.add('right');it.querySelector('.fb').textContent='Leider falsch.'}
+ document.getElementById('quizScore').textContent=`${qOk} von ${qDone} richtig`+(qDone===Qz.length?(qOk>=7?'. Stark!':'. Schau dir die Kapitel noch einmal an.'):'')};
+upd();
+}
+</script>
+<script src="../assets/zur-uebersicht.js" defer></script>
+</body>
+</html>
