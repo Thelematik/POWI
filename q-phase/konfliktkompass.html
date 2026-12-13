@@ -276,7 +276,7 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
     .wrap{padding-block:28px 48px;}
   }
 
-  /* Schriftgröße: Grundgröße 17px, über A− und A+ einstellbar */
+  /* Grundschrift */
   html{font-size:18px;}
   body{font-size:1rem;}
   .wrap{max-width:820px;}
@@ -303,9 +303,7 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
   <header class="masthead">
     <div class="mast-top">
       <span class="eyebrow-top">Q3.1 Internationale Konflikte und Konfliktbearbeitung</span>
-      <div class="fontsize" role="group" aria-label="Schriftgröße und Farbschema">
-        <button type="button" id="fsm" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button>
-        <button type="button" id="fsp" title="Schrift größer" aria-label="Schrift größer">A+</button>
+      <div class="fontsize" role="group" aria-label="Farbschema">
         <button type="button" id="themeBtn">Dunkel</button>
       </div>
     </div>
@@ -554,19 +552,7 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
 </div>
 
 <script>
-(function(){
-  var scales=[0.82,0.9,1,1.12,1.25,1.4,1.6], si=2, base=18;
-  var minus=document.getElementById('fsm'), plus=document.getElementById('fsp');
-  try{var v=parseInt(localStorage.getItem('kk-scale'),10); if(v>=0&&v<scales.length) si=v;}catch(e){}
-  function apply(){
-    document.documentElement.style.fontSize=(base*scales[si])+'px';
-    minus.disabled=si===0; plus.disabled=si===scales.length-1;
-    try{localStorage.setItem('kk-scale',si);}catch(e){}
-  }
-  minus.onclick=function(){if(si>0){si--;apply();}};
-  plus.onclick=function(){if(si<scales.length-1){si++;apply();}};
-  apply();
-})();
+try{localStorage.removeItem('kk-scale');}catch(e){} /* frühere Schriftgrößen-Einstellung löschen */
 </script>
 
 <script>/* Farbschema: folgt der Systemeinstellung, eine Umschaltung wird gemerkt */
