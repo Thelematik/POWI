@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vereinte Nationen und NATO</title>
+<meta name="claude:search" content="Interaktive Lerneinheit für Politik und Wirtschaft zu Vereinten Nationen und NATO mit Kapiteln zum Durchklicken: Entstehung, kollektive Sicherheit und kollektive Verteidigung, Organe der UN, Abstimmungslabor Sicherheitsrat und Nordatlantikrat, NATO und Artikel 5, Vergleichstabelle, Reform des Sicherheitsrats und Quiz.">
+<!--FONTS--><link rel="stylesheet" href="../assets/fonts/fonts.css"><!--/FONTS-->
+<style>
+/* VOICE: sachlich wie ein gutes Schulbuch, Zahlen mit Stand und Quelle
+   IDEA: zwei Antworten auf dieselbe Frage; der Sitzungstisch, an dem abgestimmt wird
+   PICTURE: Hufeisentisch des Sicherheitsrats zum Abstimmen, Runde des Nordatlantikrats, Vergleichstabelle zum Aufdecken
+   COLOUR and TYPE: Papierweiß, UN-Blau als Leitfarbe, NATO-Marine als zweite Farbe, Ziegelrot für Veto und Blockade
+   LAYOUT: eine Spalte mit Kapiteln zum Durchklicken, Kapitelleiste oben */
+html{scrollbar-gutter:stable;font-size:19px;scroll-padding-top:110px}
+:root{
+  --bg:#f7f6f2;--paper:#ffffff;--paper2:#eef1f3;--ink:#1b2328;--muted:#5a6670;
+  --un:#2a7ab8;--un-soft:#dcebf6;--nato:#1d3557;--nato-soft:#dde3ec;--red:#b23a26;--red-soft:#f6e1dc;--green:#2f6b45;--green-soft:#dcefe2;--gold:#b8860b;
+  --line:#d6dbdf;--shadow:0 1px 2px rgba(20,30,40,.07);
+}
+:root[data-theme=dark]{
+  --bg:#12171b;--paper:#1a2127;--paper2:#222b32;--ink:#e6ebee;--muted:#a3afb8;
+  --un:#7cb8e6;--un-soft:#1d3344;--nato:#a9bde0;--nato-soft:#242f42;--red:#ec8d76;--red-soft:#3d2520;--green:#86c69b;--green-soft:#1d3326;--gold:#e2b85a;
+  --line:#33404a;--shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;text-wrap:balance;margin:0}
+.num,code{font-family:"Source Code Pro",ui-monospace,monospace}
+button,input,select{font:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;padding:26px 0 18px;border-bottom:3px solid var(--ink)}
+.kc{font-family:"Source Code Pro",monospace;font-size:.72rem;color:var(--red);font-weight:600}
+h1{font-size:clamp(2rem,6vw,2.7rem)}
+.sub{color:var(--muted);margin:6px 0 0;max-width:52ch}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;min-height:40px;padding:6px 12px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover{border-color:var(--un)}
+.btn:focus-visible,.opt:focus-visible,.seat:focus-visible,input:focus-visible{outline:3px solid var(--un);outline-offset:2px}
+.btn.primary{background:var(--un);color:#fff;border-color:var(--un)}
+:root[data-theme=dark] .btn.primary{color:#0d1418}
+.btn.on{border-color:var(--un);background:var(--un-soft)}
+nav.kap{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav.kap a{font-size:.8rem;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--paper)}
+nav.kap a.locked{opacity:.45}
+section.ch{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+section.ch[hidden]{display:none}
+.chn{font-family:"Source Code Pro",monospace;font-size:.75rem;color:var(--muted)}
+h2{font-size:1.65rem;margin:4px 0 12px}
+h3{font-size:1.15rem;margin:18px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:1.08rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin:14px 0}
+.note{font-size:.82rem;color:var(--muted)}
+.ask{border-left:4px solid var(--red);background:var(--red-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+.quote{border-left:4px solid var(--un);padding:6px 14px;margin:14px 0;font-family:"Source Serif 4",Georgia,serif;font-style:italic}
+.quote small{display:block;font-family:"Source Sans 3",sans-serif;font-style:normal;color:var(--muted);font-size:.8rem;margin-top:4px}
+.next{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+/* Zeitleisten */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.time{list-style:none;margin:10px 0;padding:0;border-left:3px solid var(--c,var(--un))}
+ol.time li{position:relative;padding:0 0 12px 20px;font-size:.94rem}
+ol.time li::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--c,var(--un))}
+ol.time li.key::before{background:var(--c,var(--un))}
+ol.time b.y{font-family:"Source Code Pro",monospace;color:var(--c,var(--un));margin-right:8px}
+.tl-un{--c:var(--un)}.tl-nato{--c:var(--nato)}
+.lbl{display:inline-block;font-family:"Source Code Pro",monospace;font-size:.72rem;font-weight:600;border-radius:5px;padding:2px 8px;color:#fff}
+.lbl.un{background:var(--un)}.lbl.nato{background:var(--nato)}
+:root[data-theme=dark] .lbl{color:#0d1418}
+/* Schaubild */
+.diag svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.86rem;margin-top:6px}
+.stepbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+/* Organe */
+.organs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+@media(max-width:600px){.organs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.organ{border:1px solid var(--line);border-top:5px solid var(--un);background:var(--paper);color:var(--ink);border-radius:6px;padding:10px;text-align:left;cursor:pointer;min-height:78px}
+.organ b{display:block;font-size:.92rem;line-height:1.2;hyphens:auto;overflow-wrap:anywhere}
+.organ span{font-size:.76rem;color:var(--muted)}
+.organ.on{background:var(--un-soft);outline:2px solid var(--un)}
+.organ.sr{border-top-color:var(--red)}
+.organ.rest{opacity:.75}
+.detail dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 12px;margin:0}
+.detail dt{color:var(--muted);font-size:.88rem}
+.detail dd{margin:0}
+@media(max-width:600px){.detail dl{grid-template-columns:minmax(0,1fr)}.detail dt{margin-top:6px}}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:640px){.pp{grid-template-columns:minmax(0,1fr)}}
+.pos{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.pos h4{margin:0 0 6px;font-size:.95rem}
+.pos.a{border-top:5px solid var(--un)}.pos.b{border-top:5px solid var(--nato)}.pos.c{border-top:5px solid var(--red)}.pos.d{border-top:5px solid var(--gold)}
+.pos ul{margin:0;padding-left:1.1em;font-size:.92rem}
+.pos li{margin-bottom:3px}
+/* Abstimmungslabor */
+.council{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.seat{border:2px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:8px;padding:6px 4px;min-height:62px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.78rem;line-height:1.15;text-align:center}
+.seat .v{font-family:"Source Code Pro",monospace;font-weight:600;font-size:.72rem}
+.seat.p5{border-color:var(--gold)}
+.seat.p5::before{content:"ständig";font-family:"Source Code Pro",monospace;font-size:.6rem;color:var(--gold)}
+.seat.ja{background:var(--green-soft)}.seat.ja .v{color:var(--green)}
+.seat.nein{background:var(--red-soft)}.seat.nein .v{color:var(--red)}
+.seat.ent .v{color:var(--muted)}
+@media(max-width:560px){.council{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.seat{font-size:.74rem;min-height:52px;padding:4px 2px}}
+.tally{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin:8px 0}
+.verdict{font-family:"Source Serif 4",Georgia,serif;font-size:1.4rem;font-weight:700}
+.verdict.ok{color:var(--green)}.verdict.no{color:var(--red)}
+.ring{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:10px 0}
+.ring .v{font-size:.6rem}
+.ring .seat{min-height:48px;font-size:.7rem}
+@media(max-width:560px){.ring{grid-template-columns:repeat(4,minmax(0,1fr))}.ring .seat{font-size:.7rem;min-height:44px}}
+/* Lastenteilung */
+.hrow{display:grid;grid-template-columns:11em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:6px 0;font-size:.9rem}
+.hrow .track{background:var(--paper2);border-radius:4px;height:22px;overflow:hidden;display:flex}
+.hrow .track i{display:block;height:100%}
+.hrow .num{text-align:right}
+@media(max-width:600px){.hrow{grid-template-columns:minmax(0,1fr) 4em;font-size:.84rem}.hrow .track{grid-column:1/-1;grid-row:2}}
+/* Vergleichstabelle */
+.cmp{width:100%;border-collapse:collapse;font-size:.9rem}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:left}
+.cmp thead th{font-family:"Source Serif 4",Georgia,serif;font-size:1rem}
+.cmp thead th.u{color:var(--un)}.cmp thead th.n{color:var(--nato)}
+.cmp tbody th{font-weight:600;width:22%}
+.cmp td.hid{cursor:pointer;color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 6px,var(--paper) 6px,var(--paper) 12px);border-radius:4px;user-select:none}
+.cmp td.hid::after{content:"aufdecken";color:var(--muted);font-size:.75rem;font-family:"Source Code Pro",monospace}
+.cmp td.hid *{visibility:hidden}
+.cmp tr.mark th{color:var(--red)}
+.cmp tr.mark{outline:2px solid var(--red);outline-offset:-2px}
+@media(max-width:640px){.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}.cmp thead{display:none}.cmp tr{border-bottom:2px solid var(--line);padding:6px 0}.cmp td,.cmp tbody th{border:0;padding:4px 6px}.cmp td::before{display:block;font-size:.72rem;font-family:"Source Code Pro",monospace;color:var(--muted)}.cmp td.u::before{content:"Vereinte Nationen"}.cmp td.n::before{content:"NATO"}.cmp td.hid::before{color:var(--muted)}}
+/* Zuordnung, Quiz */
+.sort{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.opts{display:flex;flex-wrap:wrap;gap:5px}
+.opt{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:7px;padding:6px 10px;min-height:40px;cursor:pointer;font-size:.86rem;text-align:left}
+.opt.right{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.fb{grid-column:1/-1;font-size:.86rem;color:var(--muted)}
+.fb:empty{display:none}
+@media(max-width:600px){.item{grid-template-columns:minmax(0,1fr)}}
+/* Reform */
+.models{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Source Code Pro",monospace;font-size:.6rem;font-weight:600;border:2px solid var(--line);background:var(--paper2);color:var(--ink)}
+.dot.p{background:var(--un);border-color:var(--un);color:#fff}
+.dot.np{background:var(--paper2)}
+.dot.veto{box-shadow:0 0 0 3px var(--gold)}
+.dot.neu{border-style:dashed;border-color:var(--un);background:var(--un-soft)}
+.dot.lang{background:var(--nato-soft);border-color:var(--nato)}
+:root[data-theme=dark] .dot.p{color:#0d1418}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--muted);margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend .dot{width:16px;height:16px;font-size:0}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.kv div{background:var(--paper2);border-radius:8px;padding:8px 10px}
+.kv b{display:block;font-family:"Source Code Pro",monospace;font-size:1.3rem;color:var(--un)}
+.kv span{font-size:.78rem;color:var(--muted)}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vbar{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+.vbar .track{position:relative;background:var(--paper2);height:22px;border-radius:4px}
+.vbar .track i{display:block;height:100%;border-radius:4px;background:var(--un);width:0;transition:width .6s}
+.vbar .track .thr{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red)}
+.vbar .num{text-align:right}
+@media (prefers-reduced-motion:reduce){.vbar .track i{transition:none}}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 2px}
+.scale button{min-height:40px;border:1px solid var(--line);background:var(--paper2);border-radius:6px;cursor:pointer;color:var(--ink);font-size:.78rem;line-height:1.15;padding:4px}
+.scale button.on{background:var(--un);color:#fff;border-color:var(--un)}
+:root[data-theme=dark] .scale button.on{color:#0d1418}
+details.teacher{margin:30px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+details.teacher summary{cursor:pointer;font-weight:700;min-height:32px}
+details.teacher li{margin-bottom:6px}
+footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+a{color:var(--un)}
+.score{font-weight:700;font-size:1.1rem}
+.chk{display:flex;gap:8px;align-items:center;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--un)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="kc">PoWi · Q3.1</div>
+    <h1>Vereinte Nationen und NATO</h1>
+    <p class="sub">Zwei Organisationen, zwei Antworten auf dieselbe Frage: Wie sichert man Frieden zwischen Staaten?</p>
+  </div>
+  <div class="tools" id="toolbar">
+    <button class="btn" id="presBtn" title="Vollbild für die Präsentation, schaltet auf Hell">Präsentation</button>
+    <button class="btn" id="themeBtn" aria-pressed="false">Dunkel</button>
+  </div>
+</header>
+
+<nav class="kap" id="kapnav" aria-label="Kapitel"></nav>
+
+<!-- 1 Geschichte -->
+<section class="ch" id="k1" data-t="Entstehung">
+  <div class="chn">Kapitel 1</div>
+  <h2>Nie wieder Weltkrieg, nie wieder schutzlos</h2>
+  <p class="lead">Beide Organisationen entstehen nach dem Zweiten Weltkrieg, aber aus unterschiedlichen Erfahrungen. Die Vereinten Nationen sollen einen neuen Weltkrieg verhindern, die NATO soll Westeuropa vor der Sowjetunion schützen.</p>
+  <div class="two">
+    <div>
+      <span class="lbl un">Vereinte Nationen</span>
+      <ol class="time tl-un">
+        <li><b class="y">1920</b>Der Völkerbund nimmt die Arbeit auf, scheitert aber: Die USA treten nie bei, den Zweiten Weltkrieg kann er nicht verhindern.</li>
+        <li><b class="y">1941</b>Churchill und Roosevelt verabreden in der Atlantik-Charta eine neue Friedensordnung.</li>
+        <li class="key"><b class="y">1945</b>26. Juni: 51 Staaten unterzeichnen die UN-Charta in San Francisco. Am 24. Oktober tritt sie in Kraft.</li>
+        <li><b class="y">1973</b>Bundesrepublik und DDR treten bei.</li>
+        <li><b class="y">2026</b>193 Mitgliedstaaten. Generalsekretär Guterres scheidet Ende des Jahres aus, Mitte Dezember gibt es noch keine Einigung auf eine Nachfolge.</li>
+      </ol>
+    </div>
+    <div>
+      <span class="lbl nato">NATO</span>
+      <ol class="time tl-nato">
+        <li class="key"><b class="y">1949</b>4. April: Zwölf Staaten unterzeichnen in Washington den Nordatlantikvertrag, die USA, Kanada und zehn westeuropäische Staaten.</li>
+        <li><b class="y">1955</b>Die Bundesrepublik tritt bei. Der Ostblock gründet als Gegenstück den Warschauer Pakt.</li>
+        <li><b class="y">1990</b>Das vereinte Deutschland bleibt Mitglied. Ab 1999 treten frühere Ostblockstaaten bei.</li>
+        <li><b class="y">2023</b>Finnland tritt bei, 2024 folgt Schweden.</li>
+        <li><b class="y">2026</b>32 Mitgliedstaaten, Generalsekretär ist Mark Rutte (seit Oktober 2024).</li>
+      </ol>
+    </div>
+  </div>
+  <div class="quote">„Die Vereinten Nationen wurden nicht geschaffen, um die Menschheit in den Himmel zu bringen, sondern um sie vor der Hölle zu bewahren.“<small>Dag Hammarskjöld, UN-Generalsekretär, 1954</small></div>
+  <div class="ask"><b>Zum Nachdenken:</b> Der Völkerbund ist auch daran gescheitert, dass wichtige Mächte fehlten. Welche Lehre könnten die Gründer der UN daraus gezogen haben?</div>
+</section>
+
+<!-- 2 Einstieg: Leitunterscheidung -->
+<section class="ch" id="k2" data-t="Zwei Ideen" hidden>
+  <div class="chn">Kapitel 2 · Einstieg</div>
+  <h2>Ein Staat greift an. Was nun?</h2>
+  <p>Stell dir vor, ein Staat überfällt seinen Nachbarn. Die beiden Organisationen reagieren nach unterschiedlichen Grundideen. Spiele beide Fälle durch.</p>
+  <div class="card diag">
+    <div class="stepbar"><button class="btn on" data-d="ks">Kollektive Sicherheit (UN)</button><button class="btn" data-d="kv">Kollektive Verteidigung (NATO)</button></div>
+    <svg id="diag" viewBox="0 0 640 300" role="img" aria-labelledby="diagCap"></svg>
+    <figcaption id="diagCap"></figcaption>
+    <div class="stepbar"><button class="btn" id="diagStep">Angriff abspielen</button></div>
+  </div>
+  <div class="ask"><b>Vermutung:</b> In welchem der beiden Systeme ist es schwieriger, gegen den Angreifer vorzugehen? Achte darauf, wo der Angreifer sitzt.</div>
+</section>
+
+<!-- 3 Vereinte Nationen -->
+<section class="ch" id="k3" data-t="Vereinte Nationen" hidden>
+  <div class="chn">Kapitel 3</div>
+  <h2>Die Vereinten Nationen: Schutz aller vor allen</h2>
+  <div class="pp">
+    <div class="pos a"><h4>Ziele (Art. 1 UN-Charta)</h4><ul><li>Weltfrieden und internationale Sicherheit wahren</li><li>freundschaftliche Beziehungen zwischen den Staaten fördern</li><li>Zusammenarbeit bei Menschenrechten, Wirtschaft, Sozialem und Kultur</li><li>Forum für den Austausch aller Staaten sein</li></ul></div>
+    <div class="pos a"><h4>Prinzipien (Art. 2 UN-Charta)</h4><ul><li>souveräne Gleichheit aller Staaten</li><li><b>allgemeines Gewaltverbot</b> (Art. 2 Abs. 4)</li><li>friedliche Beilegung von Streitigkeiten</li><li>keine Einmischung in innere Angelegenheiten</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:8px">Ausnahmen vom Gewaltverbot: Selbstverteidigung (Art. 51) und Zwangsmaßnahmen, die der Sicherheitsrat beschließt (Kapitel VII).</p>
+  <h3>Die sechs Hauptorgane</h3>
+  <p>Tippe auf ein Organ.</p>
+  <div class="organs" id="organs"></div>
+  <div class="card detail" id="organDetail"><p class="note">Wähle ein Organ, um Sitz, Zusammensetzung und Aufgaben zu sehen.</p></div>
+  <h3>Friedenssicherung ohne eigene Armee</h3>
+  <ol class="time tl-un">
+    <li><b class="y">1948</b>erste Beobachtermission (UNTSO) im Nahen Osten</li>
+    <li><b class="y">1956</b>erste Blauhelmmission (UNEF I) auf der Sinai-Halbinsel</li>
+    <li><b class="y">1988</b>Friedensnobelpreis für die Blauhelme</li>
+    <li class="key"><b class="y">1994/95</b>Scheitern in Ruanda und Srebrenica: Die Blauhelme können Völkermord nicht verhindern.</li>
+    <li><b class="y">2005</b>Schutzverantwortung (R2P): Schützt ein Staat seine Bevölkerung nicht vor schwersten Verbrechen, ist die Staatengemeinschaft gefragt.</li>
+  </ol>
+  <p class="note">Blauhelme stellen die Mitgliedstaaten freiwillig. Finanziert wird die UN über Pflichtbeiträge nach Wirtschaftskraft, dazu kommen freiwillige Beiträge.</p>
+</section>
+
+<!-- 4 Labor -->
+<section class="ch" id="k4" data-t="Labor: Abstimmen" hidden>
+  <div class="chn">Kapitel 4 · Labor</div>
+  <h2>Abstimmungslabor: Wer kann blockieren?</h2>
+  <p>Der Sicherheitsrat hat 15 Mitglieder. Ein Beschluss in Sachfragen braucht <b>9 Ja-Stimmen</b>, und <b>kein ständiges Mitglied</b> darf mit Nein stimmen. Tippe auf einen Sitz, um seine Stimme zu ändern (Ja, Nein, Enthaltung).</p>
+  <div class="card">
+    <div class="stepbar" id="srPresets">
+      <button class="btn" data-s="alle">Alle stimmen zu</button>
+      <button class="btn" data-s="veto">14 Ja, ein Veto</button>
+      <button class="btn" data-s="acht">8 Ja, 7 Enthaltungen</button>
+      <button class="btn" data-s="enth">9 Ja, China enthält sich</button>
+    </div>
+    <div class="council" id="council"></div>
+    <div class="tally"><span class="verdict" id="srVerdict"></span><span class="num" id="srTally"></span></div>
+    <p id="srWhy" style="font-size:.92rem;margin:0"></p>
+    <p class="note" style="margin-top:8px">Zusammensetzung 2026. Dass die Enthaltung eines ständigen Mitglieds nicht als Veto zählt, ist ständige Praxis seit den 1940er Jahren, obwohl Art. 27 Abs. 3 der Charta von „Zustimmung“ spricht.</p>
+  </div>
+  <h3>Zum Vergleich: der Nordatlantikrat</h3>
+  <p>In der NATO entscheidet der Nordatlantikrat, in dem alle 32 Mitglieder gleichberechtigt sitzen. Es wird nicht abgestimmt: Ein Beschluss kommt nur im <b>Konsens</b> zustande. Tippe auf einen Staat, der Einwände erhebt.</p>
+  <div class="card">
+    <div class="ring" id="ring"></div>
+    <div class="tally"><span class="verdict" id="natoVerdict"></span></div>
+    <p id="natoWhy" style="font-size:.92rem;margin:0"></p>
+  </div>
+  <div class="ask"><b>Erkläre:</b> Auch in der NATO hat faktisch jeder Staat ein Veto. Warum blockiert sich die NATO trotzdem seltener als der Sicherheitsrat? Denke an die Mitglieder und ihre Interessen.</div>
+</section>
+
+<!-- 5 NATO -->
+<section class="ch" id="k5" data-t="NATO" hidden>
+  <div class="chn">Kapitel 5</div>
+  <h2>Die NATO: Einer für alle</h2>
+  <div class="quote">„Die Parteien vereinbaren, dass ein bewaffneter Angriff gegen eine oder mehrere von ihnen in Europa oder Nordamerika als ein Angriff gegen sie alle angesehen werden wird.“<small>Nordatlantikvertrag, Art. 5</small></div>
+  <div class="pp">
+    <div class="pos b"><h4>Was Art. 5 bedeutet</h4><ul><li>Jeder Staat entscheidet selbst, welche Hilfe er leistet, auch militärische.</li><li>Rechtsgrundlage ist das Recht auf Selbstverteidigung aus Art. 51 der UN-Charta.</li><li>Bisher nur einmal ausgerufen: nach den Anschlägen vom 11. September 2001.</li></ul></div>
+    <div class="pos b"><h4>Aufbau und Mittel</h4><ul><li><b>Nordatlantikrat:</b> alle Mitglieder, Beschlüsse nur im Konsens</li><li><b>Generalsekretär:</b> leitet den Internationalen Stab in Brüssel und vertritt das Bündnis</li><li><b>Kommandostruktur:</b> gemeinsame Planung und Übungen, im Frieden bleiben die Truppen unter nationalem Befehl</li><li><b>nukleare Abschreckung:</b> Atomwaffen der USA, Großbritanniens und Frankreichs; Deutschland ist an der nuklearen Teilhabe beteiligt</li><li><b>Wertegemeinschaft:</b> Die Präambel nennt Demokratie, Freiheit der Person und Herrschaft des Rechts.</li></ul></div>
+  </div>
+  <h3>Vom Kalten Krieg zur Zeitenwende</h3>
+  <div class="organs" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div class="pos b"><h4>1949 bis 1990: Abschreckung</h4><p class="note" style="color:inherit;margin:0">Verteidigung Westeuropas gegen den Ostblock, kein einziger Kampfeinsatz.</p></div>
+    <div class="pos b"><h4>1990 bis 2014: Krisenmanagement</h4><p class="note" style="color:inherit;margin:0">Einsätze außerhalb des Bündnisgebiets: Bosnien, Kosovo 1999 ohne UN-Mandat und völkerrechtlich umstritten, Afghanistan 2001 bis 2021.</p></div>
+    <div class="pos b"><h4>seit 2014: Bündnisverteidigung</h4><p class="note" style="color:inherit;margin:0">Nach der Annexion der Krim und dem russischen Angriffskrieg 2022: Verstärkung der Ostflanke, z. B. eine deutsche Brigade in Litauen.</p></div>
+  </div>
+  <h3>Streitpunkt: Wer trägt die Lasten?</h3>
+  <div class="ask" style="margin-top:0"><b>Erst schätzen:</b> Wie viel Prozent ihrer Wirtschaftsleistung sollen die NATO-Staaten künftig insgesamt für Verteidigung und Sicherheit ausgeben?</div>
+  <button class="btn primary" id="lastShow">Auflösen</button>
+  <div class="card" id="last" hidden>
+    <div class="hrow"><span>Ziel von Wales 2014</span><span class="track"><i style="width:40%;background:var(--nato)"></i></span><span class="num">2 %</span></div>
+    <div class="hrow"><span>Ziel von Den Haag 2025, bis 2035</span><span class="track"><i style="width:70%;background:var(--nato)"></i><i style="width:30%;background:var(--un)"></i></span><span class="num">5 %</span></div>
+    <div class="legend"><span><i class="dot" style="background:var(--nato);border-color:var(--nato)"></i>Verteidigung im engeren Sinn (3,5 %)</span><span><i class="dot" style="background:var(--un);border-color:var(--un)"></i>Infrastruktur, Cyberabwehr, Resilienz (1,5 %)</span></div>
+    <p style="margin:8px 0 0">Die USA fordern seit Jahren mehr Einsatz von den Europäern. Beim Gipfel in Ankara im Juli 2026 haben die Mitglieder das 5-%-Ziel bestätigt.</p>
+  </div>
+</section>
+
+<!-- 6 Vergleich -->
+<section class="ch" id="k6" data-t="Vergleich" hidden>
+  <div class="chn">Kapitel 6 · Sicherung</div>
+  <h2>Vereinte Nationen und NATO im Vergleich</h2>
+  <p>Überlege zu jedem Kriterium erst selbst, dann tippe auf ein Feld, um es aufzudecken.</p>
+  <div class="stepbar"><button class="btn" id="cmpAll">Alle Felder aufdecken</button><button class="btn" id="cmpHide">Alle verdecken</button></div>
+  <h3>Gemeinsamkeiten</h3>
+  <table class="cmp" id="cmpA"><tbody></tbody></table>
+  <h3>Unterschiede</h3>
+  <table class="cmp" id="cmpB"><thead><tr><th>Kriterium</th><th class="u">Vereinte Nationen</th><th class="n">NATO</th></tr></thead><tbody></tbody></table>
+  <h3>Der Grundunterschied</h3>
+  <p>Aus welchem Unterschied lassen sich die meisten anderen ableiten? Wähle ein Kriterium.</p>
+  <div class="opts" id="rootPick"></div>
+  <p id="rootFb" style="margin-top:10px;font-size:.92rem"></p>
+  <div class="ask"><b>Transfer:</b> Erkläre, warum die NATO im Ukrainekrieg handlungsfähiger ist als der UN-Sicherheitsrat. Beziehe dich auf mindestens zwei Kriterien aus der Tabelle.</div>
+</section>
+
+<!-- 7 Reform -->
+<section class="ch" id="k7" data-t="UN-Reform" hidden>
+  <div class="chn">Kapitel 7 · Kontroverse</div>
+  <h2>Die UN in der Krise: Wie reformiert man den Sicherheitsrat?</h2>
+  <p>Die Zusammensetzung des Sicherheitsrats spiegelt bis heute die Machtverhältnisse von 1945. Afrika und Lateinamerika sind dort nicht ständig vertreten. Über eine Reform wird seit Jahrzehnten gestritten. Am 22. September 2026 hat der finnische Präsident Alexander Stubb in der Generaldebatte einen eigenen Vorschlag gemacht.</p>
+  <h3>Reformmodelle im Vergleich</h3>
+  <div class="models" id="models"></div>
+  <div class="card">
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="legend"><span><i class="dot p"></i>ständig</span><span><i class="dot p veto"></i>ständig mit Veto</span><span><i class="dot neu"></i>neuer ständiger Sitz</span><span><i class="dot lang"></i>nichtständig, längere Amtszeit</span><span><i class="dot np"></i>nichtständig</span></div>
+    <div class="kv" id="modelKv"></div>
+    <p id="modelText" style="font-size:.94rem;margin:0"></p>
+  </div>
+  <h3>Die Hürde: Art. 108 UN-Charta</h3>
+  <p>Jede Reform ändert die Charta. Dafür müssen <b>zwei Drittel der Mitgliedstaaten</b> zustimmen, das sind mindestens <span class="num">129</span> von 193, <b>darunter alle fünf ständigen Mitglieder</b>. Sie müssten also auch der Abschaffung ihres eigenen Vetorechts zustimmen.</p>
+  <h3>Deutschland scheitert bei der Wahl zum Sicherheitsrat</h3>
+  <p>Am 3. Juni 2026 wählte die Generalversammlung die nichtständigen Mitglieder für 2027 und 2028. In der Gruppe „Westeuropa und andere Staaten“ bewarben sich drei Staaten um zwei Sitze. Gewählt ist, wer zwei Drittel der abgegebenen Stimmen erreicht, hier <span class="num">127</span>.</p>
+  <div class="ask" style="margin-top:0"><b>Erst schätzen:</b> Deutschland war schon sechsmal im Rat und gehört zu den größten Geldgebern der UN. Wie viele Stimmen hat es bekommen?</div>
+  <button class="btn primary" id="wahlShow">Ergebnis zeigen</button>
+  <div class="card" id="wahl" hidden></div>
+  <h3>Mein Urteil</h3>
+  <div class="card">
+    <p style="margin-bottom:4px"><b>Sollte Deutschland Stubbs Vorschlag unterstützen, obwohl er keinen ständigen Sitz für Europa vorsieht?</b></p>
+    <div class="scale" id="urteil">
+      <button>nein</button><button>eher nein</button><button>offen</button><button>eher ja</button><button>ja</button>
+    </div>
+    <p class="note" style="margin-top:8px">Begründe dein Urteil mit mindestens einem Argument und einem Gegenargument.</p>
+  </div>
+</section>
+
+<!-- 8 Quiz -->
+<section class="ch" id="k8" data-t="Quiz" hidden>
+  <div class="chn">Kapitel 8 · Sicherung</div>
+  <h2>Quiz</h2>
+  <div class="sort" id="quiz"></div>
+  <p class="score" id="quizScore"></p>
+</section>
+
+<div class="next">
+  <button class="btn primary" id="nextBtn">Nächster Schritt</button>
+  <button class="btn" id="allBtn">Alles zeigen</button>
+</div>
+
+<details class="teacher">
+  <summary>Hinweise für Lehrkräfte</summary>
+  <ul>
+    <li><b>Einbettung:</b> KCGO Politik und Wirtschaft (Fassung vom 21.04.2026), Themenfeld Q3.1 „Internationale Konflikte und Konfliktbearbeitung in einer differenzierten Staatenwelt“, grundlegendes Niveau: Möglichkeiten und Grenzen, Verfahren und Akteure kollektiver Konfliktbearbeitung und Friedenssicherung im Rahmen internationaler Institutionen und Bündnisse (insbesondere Vereinte Nationen inklusive UN-Charta, NATO). Kapitel 7 berührt außerdem Ziele und Strategien deutscher Außen- und Sicherheitspolitik.</li>
+    <li><b>Fachkategorien:</b> Institutionen, politische Herrschaft und Ordnung (Kapitel 3 bis 6), Konflikte und Legitimation (Kapitel 4, 7), Interessen und Bedürfnisse sowie Wertebezug (Kapitel 4, 7), Gewordenheit (Kapitel 1, 5), politische Gestaltung (Kapitel 7).</li>
+    <li><b>Einsatz:</b> Das Tool folgt dem Lehrervortrag „Vereinte Nationen und NATO“ und den Arbeitsblättern AB1 (Vergleichstabelle, Transferaufgabe Ukrainekrieg) und AB2 (Stubbs Rede, Reform des Sicherheitsrats, Wahl 2026). Kapitel 6 enthält die Lösung zu AB1 zum Aufdecken, Kapitel 7 die Hintergründe zu M2 bis M4.</li>
+    <li><b>Abstimmungslabor:</b> vereinfacht. Verfahrensfragen (z. B. Tagesordnung) brauchen ebenfalls 9 Stimmen, dort gibt es aber kein Veto. Die Szenarien eignen sich für die Frage, warum Enthaltungen im Rat ein politisches Signal sind.</li>
+    <li><b>Reformmodelle:</b> G4-Modell nach dem Resolutionsentwurf von 2005 (25 Sitze), afrikanische Position nach dem Ezulwini-Konsens (26 Sitze), Uniting for Consensus mit Italien, Stubb nach seiner Rede vom 22.09.2026 (keine Gesamtzahl genannt).</li>
+    <li><b>Leistungskurs:</b> Anknüpfung an die Theorien der internationalen Politik: Kollektive Sicherheit folgt eher idealistischen und institutionalistischen Annahmen, Bündnisbildung zur Abschreckung eher realistischen.</li>
+    <li><b>Stand:</b> 17. Dezember 2026 (NATO-Gipfel Ankara Juli 2026, Wahl des UN-Generalsekretärs noch offen).</li>
+  </ul>
+</details>
+<footer><span>Verantwortlich: S. Thel</span><span>Grundlagen: UN-Charta, Nordatlantikvertrag, DGVN, polis aktuell 3/2017; Stand Dezember 2026</span></footer>
+</div>
+
+<script>
+{
+const root=document.documentElement;
+/* Anzeige: Hell/Dunkel, nur lokal gespeichert */
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const KEY='un-nato-theme';
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const themeBtn=document.getElementById('themeBtn');
+const curDark=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':mq.matches};
+const paint=()=>{if(!root.getAttribute('data-theme'))root.setAttribute('data-theme',mq.matches?'dark':'light');const d=curDark();themeBtn.textContent=d?'Hell':'Dunkel';themeBtn.setAttribute('aria-pressed',d);drawDiag()};
+const saved=store.get(KEY);if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
+mq.addEventListener('change',()=>{if(!store.get(KEY)){root.removeAttribute('data-theme');paint()}});
+themeBtn.onclick=()=>{const t=curDark()?'light':'dark';root.setAttribute('data-theme',t);store.set(KEY,t);paint()};
+document.getElementById('presBtn').onclick=async()=>{root.setAttribute('data-theme','light');paint();try{if(!document.fullscreenElement)await root.requestFullscreen();else await document.exitFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){root.setAttribute('data-theme','light');paint()}});
+
+/* Kapitel */
+const secs=[...document.querySelectorAll('section.ch')];
+const nav=document.getElementById('kapnav');
+nav.innerHTML=secs.map((s,i)=>`<a href="#${s.id}">${i+1} ${s.dataset.t}</a>`).join('');
+const navUpd=()=>{[...nav.children].forEach((a,i)=>a.classList.toggle('locked',secs[i].hidden))};
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const s=document.querySelector(a.getAttribute('href'));if(s.hidden){e.preventDefault();for(const x of secs){x.hidden=false;if(x===s)break}navUpd();upd();s.scrollIntoView({behavior:'smooth'})}});
+const nextBtn=document.getElementById('nextBtn');
+function upd(){const n=secs.find(s=>s.hidden);nextBtn.disabled=!n;nextBtn.style.opacity=n?1:.5}
+nextBtn.onclick=()=>{const n=secs.find(s=>s.hidden);if(n){n.hidden=false;navUpd();upd();n.scrollIntoView({behavior:'smooth'})}};
+document.getElementById('allBtn').onclick=()=>{secs.forEach(s=>s.hidden=false);navUpd();upd()};
+navUpd();
+
+/* Schaubild kollektive Sicherheit / Verteidigung */
+let dMode='ks',dStep=0;
+const svg=document.getElementById('diag'),cap=document.getElementById('diagCap');
+const css=v=>getComputedStyle(root).getPropertyValue(v).trim();
+function drawDiag(){
+  const ink=css('--ink'),mut=css('--muted'),un=css('--un'),nato=css('--nato'),red=css('--red'),paper=css('--paper2'),line=css('--line');
+  const col=dMode==='ks'?un:nato;
+  let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${red}"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs>`;
+  const cx=dMode==='ks'?320:250,cy=150,R=118;
+  h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${paper}" stroke="${col}" stroke-width="3"/>`;
+  h+=`<text x="${cx}" y="${cy-R-10}" text-anchor="middle" font-size="15" font-weight="700" fill="${col}" font-family="Source Sans 3,sans-serif">${dMode==='ks'?'Vereinte Nationen: alle Staaten':'NATO: Bündnispartner'}</text>`;
+  const n=8,pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+Math.cos(a)*R*.62,cy+Math.sin(a)*R*.62])}
+  const att=dMode==='ks'?0:-1,vic=dMode==='ks'?3:2;
+  let ax,ay;if(dMode==='ks'){[ax,ay]=pts[att]}else{ax=560;ay=150}
+  const [vx,vy]=pts[vic];
+  if(dStep>=2){pts.forEach((p,i)=>{if(i===att||i===vic)return;const tx=dMode==='ks'?ax:ax,ty=dMode==='ks'?ay:ay;const ex=p[0]+(tx-p[0])*.72,ey=p[1]+(ty-p[1])*.72;h+=`<line x1="${p[0]}" y1="${p[1]}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="2" stroke-dasharray="${dMode==='ks'?'5 4':'0'}" marker-end="url(#ab)" opacity=".8"/>`})}
+  if(dStep>=1){const ex=ax+(vx-ax)*.82,ey=ay+(vy-ay)*.82;h+=`<line x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}" stroke="${red}" stroke-width="4" marker-end="url(#ah)"/>`}
+  pts.forEach((p,i)=>{if(i===att)return;h+=`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${i===vic&&dStep>=1?css('--red-soft'):css('--paper')}" stroke="${i===vic&&dStep>=1?red:col}" stroke-width="2.5"/>`});
+  if(dMode==='ks'){h+=`<circle cx="${ax}" cy="${ay}" r="19" fill="${red}" stroke="${red}"/><text x="${ax}" y="${ay+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Source Sans 3,sans-serif">X</text>`}
+  else{h+=`<circle cx="${ax}" cy="${ay}" r="22" fill="${red}"/><text x="${ax}" y="${ay+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Source Sans 3,sans-serif">X</text><text x="${ax}" y="${ay+44}" text-anchor="middle" font-size="15" fill="${red}" font-family="Source Sans 3,sans-serif">Angreifer von außen</text>`}
+  if(dMode==='ks')h+=`<text x="${cx+R+12}" y="${ay-6}" font-size="15" fill="${red}" font-family="Source Sans 3,sans-serif"><tspan x="${cx+R+12}">X: Friedensbrecher,</tspan><tspan x="${cx+R+12}" dy="18">selbst Mitglied</tspan></text>`;
+  svg.setAttribute('viewBox',dMode==='ks'?'190 0 400 300':'110 0 500 300');
+  svg.innerHTML=h;
+  const T={ks:['Alle Staaten gehören dazu, auch mögliche Angreifer. Die Bedrohung kommt von innen.','Ein Mitglied (X) greift ein anderes an und bricht damit das Gewaltverbot.','Die ganze Gemeinschaft soll gegen den Friedensbrecher vorgehen: vermitteln, Sanktionen verhängen, notfalls Frieden erzwingen. Das Problem: Der Friedensbrecher sitzt mit am Tisch, im schlimmsten Fall als ständiges Mitglied des Sicherheitsrats mit Veto.'],
+           kv:['Ein Bündnis von Staaten, die sich gegenseitig Beistand versprechen. Die Bedrohung kommt von außen.','Ein Staat außerhalb des Bündnisses (X) greift ein Mitglied an.','Ein Angriff auf einen gilt als Angriff auf alle (Art. 5). Die Partner stehen dem Angegriffenen gemeinsam bei. Der Angreifer sitzt nicht mit am Tisch.']};
+  cap.innerHTML=`<b>${dMode==='ks'?'Kollektive Sicherheit':'Kollektive Verteidigung'}:</b> ${T[dMode][dStep]}`;
+  document.getElementById('diagStep').textContent=dStep===0?'Angriff abspielen':dStep===1?'Reaktion zeigen':'Noch einmal';
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{dMode=b.dataset.d;dStep=0;document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b));drawDiag()});
+document.getElementById('diagStep').onclick=()=>{dStep=(dStep+1)%3;drawDiag()};
+
+/* Organe */
+const O=[
+ {n:'Generalversammlung',k:'alle 193 Staaten',sr:0,sitz:'New York',zus:'alle 193 Mitgliedstaaten mit je einer Stimme (souveräne Gleichheit: Tuvalu mit gut 10.000 Einwohnern hat dieselbe Stimme wie China)',auf:'Forum und Bühne der Weltpolitik, jeden September Generaldebatte der Staats- und Regierungschefs. Wählt die nichtständigen Mitglieder des Sicherheitsrats und auf dessen Vorschlag den Generalsekretär.',bind:'Resolutionen sind nur Empfehlungen, außer beim Haushalt. Dafür hat sie die größte Legitimation.'},
+ {n:'Sicherheitsrat',k:'15 Staaten, 5 mit Veto',sr:1,sitz:'New York',zus:'5 ständige Mitglieder mit Vetorecht (USA, Russland, China, Frankreich, Großbritannien) und 10 nichtständige ohne Veto, für zwei Jahre gewählt',auf:'Hauptverantwortung für Weltfrieden und internationale Sicherheit. Mittel: Vermittlung, Sanktionen (z. B. Waffenembargos), Friedensmissionen mit Blauhelmen, Erlaubnis zu militärischer Gewalt.',bind:'Beschlüsse nach Kapitel VII sind völkerrechtlich bindend. Nötig sind 9 von 15 Stimmen ohne Nein eines ständigen Mitglieds.'},
+ {n:'Sekretariat',k:'Generalsekretär',sr:0,sitz:'New York, dazu Genf, Wien, Nairobi',zus:'fast 40.000 Beschäftigte, geleitet vom Generalsekretär (seit 2017 António Guterres, scheidet am 31.12.2026 aus)',auf:'Verwaltung der UN. Der Generalsekretär ist Chefdiplomat: Er vermittelt in Konflikten und darf den Sicherheitsrat auf jede Gefahr für den Frieden aufmerksam machen.',bind:'Keine Machtmittel. Sein Einfluss hängt von Person und Ansehen ab, „der unmöglichste Job der Welt“ (Trygve Lie).'},
+ {n:'Wirtschafts- und Sozialrat',k:'54 Staaten',sr:0,sitz:'New York',zus:'54 Staaten',auf:'Entwicklung, Soziales, Koordination von Sonderorganisationen und Programmen wie UNICEF, WHO, UNHCR',bind:'Empfehlungen'},
+ {n:'Internationaler Gerichtshof',k:'15 Richterinnen und Richter',sr:0,sitz:'Den Haag',zus:'15 Richterinnen und Richter',auf:'Entscheidet Streitigkeiten zwischen Staaten und erstellt Gutachten.',bind:'Urteile binden die beteiligten Staaten, wenn sie seine Zuständigkeit anerkannt haben.'},
+ {n:'Treuhandrat',k:'ruht seit 1994',sr:0,rest:1,sitz:'New York',zus:'die fünf ständigen Mitglieder des Sicherheitsrats',auf:'Betreute frühere Kolonien auf dem Weg in die Unabhängigkeit.',bind:'Ruht seit 1994, als das letzte Treuhandgebiet (Palau) unabhängig wurde.'}
+];
+const og=document.getElementById('organs'),od=document.getElementById('organDetail');
+og.innerHTML=O.map((o,i)=>`<button class="organ${o.sr?' sr':''}${o.rest?' rest':''}" data-i="${i}"><b>${o.n}</b><span>${o.k}</span></button>`).join('');
+og.onclick=e=>{const b=e.target.closest('.organ');if(!b)return;[...og.children].forEach(c=>c.classList.toggle('on',c===b));const o=O[b.dataset.i];
+ od.innerHTML=`<h3 style="margin-top:0">${o.n}</h3><dl><dt>Sitz</dt><dd>${o.sitz}</dd><dt>Mitglieder</dt><dd>${o.zus}</dd><dt>Aufgaben</dt><dd>${o.auf}</dd><dt>Verbindlichkeit</dt><dd>${o.bind}</dd></dl>`};
+
+/* Sicherheitsrat */
+const SR=[['USA',1],['Russland',1],['China',1],['Frankreich',1],['Großbritannien',1],['Bahrain'],['Dänemark'],['Griechenland'],['Kolumbien'],['DR Kongo'],['Lettland'],['Liberia'],['Pakistan'],['Panama'],['Somalia']];
+const VL=['Ja','Nein','Enthaltung'],VC=['ja','nein','ent'];
+let votes=SR.map(()=>0);
+const council=document.getElementById('council');
+function drawSR(){
+ council.innerHTML=SR.map((s,i)=>`<button class="seat ${s[1]?'p5':''} ${VC[votes[i]]}" data-i="${i}" aria-label="${s[0]}: ${VL[votes[i]]}"><span>${s[0]}</span><span class="v">${VL[votes[i]]}</span></button>`).join('');
+ const ja=votes.filter(v=>v===0).length,nein=votes.filter(v=>v===1).length,ent=votes.filter(v=>v===2).length;
+ const vetos=SR.filter((s,i)=>s[1]&&votes[i]===1).map(s=>s[0]);
+ const ok=ja>=9&&!vetos.length;
+ const v=document.getElementById('srVerdict');v.textContent=ok?'Angenommen':'Abgelehnt';v.className='verdict '+(ok?'ok':'no');
+ document.getElementById('srTally').textContent=`${ja} Ja · ${nein} Nein · ${ent} Enthaltung`;
+ let w;
+ if(vetos.length)w=`Veto: ${vetos.join(', ')} ${vetos.length>1?'stimmen':'stimmt'} als ständiges Mitglied mit Nein. ${ja>=9?'Obwohl die nötige Mehrheit da ist, ':'Unabhängig von der Mehrheit '}ist der Beschluss gescheitert.`;
+ else if(ja<9)w=`Es fehlen ${9-ja} Ja-${9-ja===1?'Stimme':'Stimmen'}. Enthaltungen zählen nicht als Zustimmung.`;
+ else w=ent&&SR.some((s,i)=>s[1]&&votes[i]===2)?'Angenommen: Die Enthaltung eines ständigen Mitglieds gilt nicht als Veto. Wer sich enthält, lässt einen Beschluss passieren, ohne ihn zu unterstützen.':'Angenommen: mindestens 9 Ja-Stimmen und kein Nein eines ständigen Mitglieds. Ein Beschluss nach Kapitel VII wäre jetzt bindend.';
+ document.getElementById('srWhy').textContent=w}
+council.onclick=e=>{const b=e.target.closest('.seat');if(!b)return;const i=+b.dataset.i;votes[i]=(votes[i]+1)%3;drawSR();council.children[i].focus()};
+document.getElementById('srPresets').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;
+ votes=SR.map(()=>0);if(s==='veto')votes[1]=1;if(s==='acht')votes=SR.map((x,i)=>i<8?0:2);if(s==='enth'){votes=SR.map((x,i)=>i<10&&i!==2?0:2)}drawSR()};
+drawSR();
+
+/* Nordatlantikrat */
+const NA=['Albanien','Belgien','Bulgarien','Dänemark','Deutschland','Estland','Finnland','Frankreich','Griechenland','Großbritannien','Island','Italien','Kanada','Kroatien','Lettland','Litauen','Luxemburg','Montenegro','Niederlande','Nordmazedonien','Norwegen','Polen','Portugal','Rumänien','Schweden','Slowakei','Slowenien','Spanien','Tschechien','Türkei','Ungarn','USA'];
+const NAK={'Albanien':'AL','Belgien':'BE','Bulgarien':'BG','Dänemark':'DK','Deutschland':'DE','Estland':'EE','Finnland':'FI','Frankreich':'FR','Griechenland':'GR','Großbritannien':'GB','Island':'IS','Italien':'IT','Kanada':'CA','Kroatien':'HR','Lettland':'LV','Litauen':'LT','Luxemburg':'LU','Montenegro':'ME','Niederlande':'NL','Nordmazedonien':'MK','Norwegen':'NO','Polen':'PL','Portugal':'PT','Rumänien':'RO','Schweden':'SE','Slowakei':'SK','Slowenien':'SI','Spanien':'ES','Tschechien':'CZ','Türkei':'TR','Ungarn':'HU','USA':'US'};
+let obj=new Set();const ring=document.getElementById('ring');
+function drawNA(){ring.innerHTML=NA.map((s,i)=>`<button class="seat ${obj.has(i)?'nein':'ja'}" data-i="${i}" title="${s}" aria-label="${s}: ${obj.has(i)?'Einwand':'einverstanden'}"><span class="num">${NAK[s]}</span><span class="v">${obj.has(i)?'Einwand':'✓'}</span></button>`).join('');
+ const ok=!obj.size,v=document.getElementById('natoVerdict');v.textContent=ok?'Konsens: Beschluss gefasst':'Kein Konsens';v.className='verdict '+(ok?'ok':'no');
+ document.getElementById('natoWhy').textContent=ok?'Alle 32 Staaten tragen den Beschluss mit. Tippe auf einen Staat, um einen Einwand zu erheben.':`${[...obj].map(i=>NA[i]).join(', ')} ${obj.size>1?'erheben':'erhebt'} Einwände. Schon ein einziger Staat genügt, um den Beschluss aufzuhalten. Beispiel: Die Türkei und Ungarn verzögerten Schwedens Beitritt fast zwei Jahre.`}
+ring.onclick=e=>{const b=e.target.closest('.seat');if(!b)return;const i=+b.dataset.i;obj.has(i)?obj.delete(i):obj.add(i);drawNA();ring.children[i].focus()};
+drawNA();
+
+document.getElementById('lastShow').onclick=e=>{document.getElementById('last').hidden=false;e.target.hidden=true};
+
+/* Vergleich */
+const A=[['Entstehung','nach dem Zweiten Weltkrieg (1945 und 1949) als Antwort auf Krieg und Bedrohung'],['Grundziel','Frieden und Sicherheit für ihre Mitglieder wahren'],['Charakter','zwischenstaatliche (intergouvernementale) Organisationen ohne supranationale Befugnisse; die Staaten bleiben souverän'],['Rechtsgrundlage','völkerrechtliche Verträge: UN-Charta und Nordatlantikvertrag'],['Bezug zueinander','Der Nordatlantikvertrag verpflichtet auf die Prinzipien der UN-Charta und stützt sich auf deren Art. 51 (Recht auf Selbstverteidigung).'],['Organisation','ständige Organe mit Sitz, Plenum aller Mitglieder und Generalsekretär an der Spitze der Verwaltung'],['Deutschland','Mitglied in beiden: NATO seit 1955, UN seit 1973']];
+const B=[['Gründung','1945 (Charta von San Francisco)','1949 (Washington)'],['Sitz','New York (dazu Genf, Wien, Nairobi)','Brüssel'],['Mitglieder','193 Staaten, nahezu universal','32 Staaten aus Europa und Nordamerika'],['Art des Bündnisses','System kollektiver Sicherheit: Schutz aller Mitglieder voreinander','Bündnis kollektiver Verteidigung: Beistand gegen Angreifer von außen'],['Kernnorm','allgemeines Gewaltverbot (Art. 2 Abs. 4 UN-Charta)','Beistandsklausel (Art. 5 Nordatlantikvertrag)'],['Aufgabenspektrum','sehr breit: Frieden, Menschenrechte, Entwicklung, Gesundheit, Umwelt','eng sicherheitspolitisch und militärisch: Abschreckung und Verteidigung, Krisenbewältigung, kooperative Sicherheit'],['Wichtigstes Entscheidungsorgan','Sicherheitsrat (15 Mitglieder, davon 5 ständige)','Nordatlantikrat (alle Mitglieder gleichberechtigt)'],['Entscheidungsverfahren','9 von 15 Stimmen, Vetorecht der fünf ständigen Mitglieder','Konsens: faktisch hat jedes Mitglied ein Veto'],['Verbindlichkeit','Resolutionen der Generalversammlung sind Empfehlungen; Beschlüsse des Sicherheitsrats nach Kapitel VII sind bindend','Beistandspflicht nach Art. 5, über die Art der Hilfe entscheidet jeder Staat selbst'],['Militärische Mittel','keine eigene Armee; Blauhelme stellen die Mitgliedstaaten freiwillig','integrierte Kommandostruktur, gemeinsame Planung und Übungen, nukleare Abschreckung'],['Innere Homogenität','Staaten mit ganz unterschiedlichen politischen Systemen','Wertegemeinschaft: Demokratie, Freiheit, Herrschaft des Rechts (Präambel)'],['Finanzierung','Pflichtbeiträge nach wirtschaftlicher Leistungsfähigkeit, dazu freiwillige Beiträge','kleine gemeinsame Haushalte; die Hauptlast tragen die nationalen Verteidigungsetats'],['Typisches Problem','Blockade des Sicherheitsrats durch das Veto (z. B. Syrien, Ukraine)','regional begrenzt; Einsätze ohne UN-Mandat umstritten (Kosovo 1999); Streit um Lastenteilung']];
+document.querySelector('#cmpA tbody').innerHTML=A.map(r=>`<tr><th>${r[0]}</th><td class="hid"><span>${r[1]}</span></td></tr>`).join('');
+document.querySelector('#cmpB tbody').innerHTML=B.map((r,i)=>`<tr data-i="${i}"><th>${r[0]}</th><td class="u hid"><span>${r[1]}</span></td><td class="n hid"><span>${r[2]}</span></td></tr>`).join('');
+document.getElementById('k6').addEventListener('click',e=>{const t=e.target.closest('td');if(t)t.classList.remove('hid')});
+document.getElementById('cmpAll').onclick=()=>document.querySelectorAll('.cmp td').forEach(t=>t.classList.remove('hid'));
+document.getElementById('cmpHide').onclick=()=>document.querySelectorAll('.cmp td').forEach(t=>t.classList.add('hid'));
+const rp=document.getElementById('rootPick');
+rp.innerHTML=B.map((r,i)=>`<button class="opt" data-i="${i}">${r[0]}</button>`).join('');
+rp.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;[...rp.children].forEach(x=>x.classList.remove('right','wrong'));
+ document.querySelectorAll('#cmpB tr').forEach(r=>r.classList.toggle('mark',+r.dataset.i===i));
+ b.classList.add(i===3?'right':'wrong');
+ document.getElementById('rootFb').innerHTML=i===3?'<b>Gut begründbar.</b> Weil die UN alle Staaten umfassen soll, auch mögliche Angreifer, sind ihre Mitglieder sehr verschieden (Homogenität), sie braucht ein Verfahren, das die Großmächte einbindet (Veto), und sie blockiert sich leicht (typisches Problem). Die NATO dagegen schützt eine kleine Gruppe gleichgesinnter Staaten nach außen und kann deshalb im Konsens entscheiden.':
+ `Auch das lässt sich vertreten, wenn du es begründest. Prüfe aber: Folgt „${B[i][0]}“ nicht selbst aus einem tieferen Unterschied? Die meisten Lehrbücher nennen die <b>Art des Bündnisses</b> (kollektive Sicherheit oder kollektive Verteidigung).`};
+
+/* Reformmodelle */
+const M={
+ heute:{t:'Heute',p:5,veto:5,neu:0,lang:0,np:10,tot:'15',txt:'Fünf ständige Mitglieder mit Veto, zehn nichtständige für zwei Jahre. Afrika und Lateinamerika haben keinen ständigen Sitz, Europa hat zwei (Frankreich, Großbritannien).'},
+ g4:{t:'G4 (mit Deutschland)',p:5,veto:5,neu:6,lang:0,np:14,tot:'25',txt:'Deutschland, Japan, Indien und Brasilien wollen seit 2004 ständige Sitze, dazu zwei für Afrika. Um Zustimmung zu gewinnen, bieten sie an, als neue ständige Mitglieder zunächst auf ein Veto zu verzichten.'},
+ afrika:{t:'Afrikanische Union',p:5,veto:11,neu:6,lang:0,np:15,tot:'26',txt:'Die afrikanischen Staaten fordern zwei ständige Sitze für Afrika, und zwar mit Vetorecht. Solange es das Veto gibt, soll es für alle ständigen Mitglieder gelten.'},
+ ufc:{t:'Gruppe um Italien',p:5,veto:5,neu:0,lang:6,np:10,tot:'mehr als 15',txt:'Die Gruppe „Uniting for Consensus“ um Italien lehnt neue ständige Sitze grundsätzlich ab. Stattdessen soll es zusätzliche nichtständige Sitze mit längerer Amtszeit geben, die man wiederwählen kann.'},
+ stubb:{t:'Stubb (Finnland)',p:5,veto:0,neu:5,lang:0,np:10,tot:'mindestens 20',txt:'Mindestens zwei neue ständige Sitze für Afrika, zwei für den Asien-Pazifik-Raum, einer für Lateinamerika. Kein einzelner Staat soll mehr ein Veto haben, und wer gegen die Charta verstößt, verliert sein Stimmrecht. Ein ständiger Sitz für Europa oder Deutschland ist nicht vorgesehen.'}
+};
+const ms=document.getElementById('models');
+ms.innerHTML=Object.entries(M).map(([k,m])=>`<button class="btn" data-m="${k}">${m.t}</button>`).join('');
+function drawM(k){const m=M[k];[...ms.children].forEach(b=>b.classList.toggle('on',b.dataset.m===k));
+ let h='';const P5=['US','RU','CN','FR','GB'];
+ for(let i=0;i<m.p;i++)h+=`<span class="dot p${m.veto>i?' veto':''}">${P5[i]}</span>`;
+ for(let i=0;i<m.neu;i++)h+=`<span class="dot neu${m.veto>m.p+i?' veto':''}"></span>`;
+ for(let i=0;i<m.lang;i++)h+=`<span class="dot lang"></span>`;
+ for(let i=0;i<m.np;i++)h+=`<span class="dot np"></span>`;
+ if(k==='ufc')h+='<span class="note" style="align-self:center">…</span>';
+ document.getElementById('dots').innerHTML=h;
+ document.getElementById('modelKv').innerHTML=`<div><b>${m.tot}</b><span>Sitze</span></div><div><b>${m.p+m.neu}</b><span>ständige Mitglieder</span></div><div><b>${m.veto}</b><span>mit Veto${k==='g4'?' (neue zunächst ohne)':''}</span></div>`;
+ document.getElementById('modelText').textContent=m.txt}
+ms.onclick=e=>{const b=e.target.closest('[data-m]');if(b)drawM(b.dataset.m)};drawM('heute');
+
+/* Wahl 2026 */
+document.getElementById('wahlShow').onclick=e=>{const w=document.getElementById('wahl');const R=[['Portugal',134],['Österreich',131],['Deutschland',104]];const max=190;
+ w.innerHTML=R.map(r=>`<div class="vbar"><span>${r[0]}</span><span class="track"><i data-w="${r[1]/max*100}" style="background:${r[1]>=127?'var(--un)':'var(--red)'}"></i><span class="thr" style="left:${127/max*100}%"></span></span><span class="num">${r[1]}</span></div>`).join('')+
+ `<p class="note" style="margin-top:4px">Roter Strich: 127 Stimmen (Zweidrittelmehrheit)</p><p style="margin:8px 0 0">Deutschland scheiterte zum ersten Mal mit einer Bewerbung. 2018 hatte es noch 184 von 190 Stimmen erhalten. Beobachter nannten als Gründe die späte Kandidatur (Österreich seit 2011, Deutschland erst Ende 2024) und die Haltung vieler Staaten des Globalen Südens: Portugal hat Palästina als Staat anerkannt, Österreich verweist auf seine Neutralität. Die Opposition warf der Bundesregierung vor, Völkerrechtsbrüche nicht klar genug benannt zu haben.</p>`;
+ w.hidden=false;e.target.hidden=true;requestAnimationFrame(()=>requestAnimationFrame(()=>w.querySelectorAll('.vbar i').forEach(i=>i.style.width=i.dataset.w+'%')))};
+document.getElementById('urteil').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b))};
+
+/* Quiz */
+const Qz=[
+ ['Warum spricht man bei den UN von kollektiver Sicherheit?',['Weil sich die Mitglieder gegen Angreifer von außen verteidigen.','Weil fast alle Staaten Mitglied sind und das System alle Mitglieder auch voreinander schützen soll.','Weil die UN eine eigene Armee besitzt.'],1],
+ ['Welches UN-Organ kann völkerrechtlich bindend entscheiden?',['die Generalversammlung','der Sicherheitsrat (nach Kapitel VII)','der Generalsekretär'],1],
+ ['Im Sicherheitsrat stimmen 12 Staaten mit Ja, China mit Nein, zwei enthalten sich. Was passiert?',['Angenommen, denn 12 von 15 sind mehr als 9.','Abgelehnt, denn China hat als ständiges Mitglied ein Veto.','Die Generalversammlung entscheidet.'],1],
+ ['Was besagt Artikel 5 des Nordatlantikvertrags?',['Ein Angriff auf ein Mitglied gilt als Angriff auf alle.','Alle Mitglieder müssen 5 % des BIP für Verteidigung ausgeben.','Kein Mitglied darf Gewalt anwenden.'],0],
+ ['Wie trifft die NATO ihre Entscheidungen?',['mit Zweidrittelmehrheit','im Nordatlantikrat im Konsens','durch den Generalsekretär'],1],
+ ['Warum ist der Kosovo-Einsatz der NATO von 1999 umstritten?',['Die NATO griff ohne Mandat des UN-Sicherheitsrats ein.','Deutschland war nicht beteiligt.','Art. 5 wurde ausgerufen.'],0],
+ ['Was ist das Unterscheidungsmerkmal kollektiver Verteidigung?',['Der Angreifer ist selbst Mitglied.','Die Bedrohung kommt von außerhalb des Bündnisses.','Sie umfasst alle Staaten der Welt.'],1],
+ ['Was braucht eine Reform des Sicherheitsrats nach Art. 108 UN-Charta?',['eine einfache Mehrheit der Generalversammlung','zwei Drittel der Mitgliedstaaten, darunter alle fünf ständigen Mitglieder','einen Beschluss des Internationalen Gerichtshofs'],1],
+ ['Was schlägt Alexander Stubb für den Sicherheitsrat vor?',['einen ständigen Sitz für Deutschland','neue ständige Sitze für Afrika, Asien-Pazifik und Lateinamerika und kein Veto mehr für einzelne Staaten','die Abschaffung der nichtständigen Sitze'],1]
+];
+let qOk=0,qDone=0;
+document.getElementById('quiz').innerHTML=Qz.map((x,i)=>`<div class="item" data-i="${i}" style="grid-template-columns:minmax(0,1fr)"><p style="margin:0;font-weight:600">${i+1}. ${x[0]}</p><span class="opts">${x[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
+document.getElementById('quiz').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const it=b.closest('.item');if(it.dataset.done)return;const x=Qz[it.dataset.i],j=+b.dataset.j;it.dataset.done=1;qDone++;
+ if(j===x[2]){qOk++;b.classList.add('right');it.querySelector('.fb').textContent='Richtig.'}else{b.classList.add('wrong');it.querySelectorAll('.opt')[x[2]].classList.add('right');it.querySelector('.fb').textContent='Leider falsch.'}
+ document.getElementById('quizScore').textContent=`${qOk} von ${qDone} richtig`+(qDone===Qz.length?(qOk>=7?'. Stark!':'. Schau dir die Kapitel noch einmal an.'):'')};
+
+paint();upd();
+}
+</script>
+<script src="../assets/zur-uebersicht.js" defer></script>
+</body>
+</html>
