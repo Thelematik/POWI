@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vereinte Nationen und NATO</title>
-<meta name="claude:search" content="Interaktive Lerneinheit für Politik und Wirtschaft zu Vereinten Nationen und NATO mit Kapiteln zum Durchklicken: Entstehung, kollektive Sicherheit und kollektive Verteidigung, Organe der UN, Abstimmungslabor Sicherheitsrat und Nordatlantikrat, NATO und Artikel 5, Vergleichstabelle, Reform des Sicherheitsrats und Quiz.">
+<meta name="claude:search" content="Unterrichtseinheit mit Ablauf in vier Schritten: Präsentation, Arbeitsblatt 1, Labor zur Vertiefung, Arbeitsblatt 2. Interaktive Lerneinheit für Politik und Wirtschaft zu Vereinten Nationen und NATO mit Kapiteln zum Durchklicken: Entstehung, kollektive Sicherheit und kollektive Verteidigung, Organe der UN, Abstimmungslabor Sicherheitsrat und Nordatlantikrat, NATO und Artikel 5, Vergleichstabelle, Reform des Sicherheitsrats und Quiz.">
 <!--FONTS--><link rel="stylesheet" href="../assets/fonts/fonts.css"><!--/FONTS-->
 <style>
 /* VOICE: sachlich wie ein gutes Schulbuch, Zahlen mit Stand und Quelle
@@ -165,6 +165,16 @@ ol.time b.y{font-family:"Source Code Pro",monospace;color:var(--c,var(--un));mar
 .scale button{min-height:40px;border:1px solid var(--line);background:var(--paper2);border-radius:6px;cursor:pointer;color:var(--ink);font-size:.78rem;line-height:1.15;padding:4px}
 .scale button.on{background:var(--un);color:#fff;border-color:var(--un)}
 :root[data-theme=dark] .scale button.on{color:#0d1418}
+.plan{padding:22px 0 8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:680px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li,.next4{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.steps h3{margin:2px 0 4px}.steps p{font-size:.9rem;color:var(--muted);margin:0 0 10px}
+.sn{width:38px;height:38px;border-radius:50%;background:var(--un);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Source Code Pro",monospace;font-weight:600;font-size:1.05rem}
+:root[data-theme=dark] .sn{color:#0d1418}
+.steps .btn,.next4 .btn{display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+.steps .btn .note,.next4 .btn .note{color:inherit;opacity:.8;font-size:.72rem}
+.lab-head{padding:26px 0 0;border-top:3px solid var(--ink);margin-top:14px}
 details.teacher{margin:30px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
 details.teacher summary{cursor:pointer;font-weight:700;min-height:32px}
 details.teacher li{margin-bottom:6px}
@@ -181,7 +191,7 @@ a{color:var(--un)}
   <div>
     <div class="kc">PoWi · Q3.1</div>
     <h1>Vereinte Nationen und NATO</h1>
-    <p class="sub">Zwei Organisationen, zwei Antworten auf dieselbe Frage: Wie sichert man Frieden zwischen Staaten?</p>
+    <p class="sub">Zwei Organisationen, zwei Antworten auf dieselbe Frage: Wie sichert man Frieden zwischen Staaten? Arbeite die vier Schritte der Reihe nach ab.</p>
   </div>
   <div class="tools" id="toolbar">
     <button class="btn" id="presBtn" title="Vollbild für die Präsentation, schaltet auf Hell">Präsentation</button>
@@ -189,6 +199,20 @@ a{color:var(--un)}
   </div>
 </header>
 
+<section class="plan" aria-label="Ablauf">
+  <ol class="steps">
+    <li><span class="sn">1</span><div><h3>Präsentation ansehen</h3><p>Lehrervortrag mit den Grundlagen zu UN und NATO und Kontrollfragen.</p><a class="btn primary" href="un-und-nato/Q3.1_UN-NATO_Praesentation.pdf" target="_blank" rel="noopener">Präsentation öffnen <span class="note">PDF, 8,5 MB</span></a></div></li>
+    <li><span class="sn">2</span><div><h3>AB1 bearbeiten</h3><p>Vereinte Nationen und NATO im Vergleich: Tabellen ausfüllen, Grundunterschied markieren, Transferaufgabe.</p><a class="btn primary" href="un-und-nato/Q3.1_UN-NATO_AB1_Vergleich.pdf" target="_blank" rel="noopener">AB1 öffnen <span class="note">PDF</span></a></div></li>
+    <li><span class="sn">3</span><div><h3>Vertiefung im Labor</h3><p>Abstimmen wie im Sicherheitsrat und im Nordatlantikrat, Erläuterungen, Lösung zu AB1 zum Aufdecken und Quiz.</p><a class="btn primary" href="#labor" id="laborGo">Zum Labor</a></div></li>
+    <li><span class="sn">4</span><div><h3>AB2 bearbeiten</h3><p>Die UN in der Krise: Stubbs Reformvorschläge, Deutschlands Niederlage bei der Wahl zum Sicherheitsrat, Essay oder Rede.</p><a class="btn primary" href="un-und-nato/Q3.1_UN-NATO_AB2_UN-Reform.pdf" target="_blank" rel="noopener">AB2 öffnen <span class="note">PDF</span></a></div></li>
+  </ol>
+</section>
+
+<div class="lab-head" id="labor">
+  <div class="chn">Schritt 3</div>
+  <h2 style="margin-bottom:4px">Vertiefung im Labor</h2>
+  <p class="note" style="margin:0">Kapitel zum Durchklicken mit „Nächster Schritt“. Am besten erst nach der Präsentation und AB1.</p>
+</div>
 <nav class="kap" id="kapnav" aria-label="Kapitel"></nav>
 
 <!-- 1 Geschichte -->
@@ -327,7 +351,7 @@ a{color:var(--un)}
   <p>Aus welchem Unterschied lassen sich die meisten anderen ableiten? Wähle ein Kriterium.</p>
   <div class="opts" id="rootPick"></div>
   <p id="rootFb" style="margin-top:10px;font-size:.92rem"></p>
-  <div class="ask"><b>Transfer:</b> Erkläre, warum die NATO im Ukrainekrieg handlungsfähiger ist als der UN-Sicherheitsrat. Beziehe dich auf mindestens zwei Kriterien aus der Tabelle.</div>
+  <div class="ask"><b>Prüfe deine Transferaufgabe aus AB1:</b> Hast du erklärt, warum die NATO im Ukrainekrieg handlungsfähiger ist als der UN-Sicherheitsrat, und dich dabei auf mindestens zwei Kriterien bezogen (z. B. Entscheidungsverfahren, innere Homogenität, Art des Bündnisses)?</div>
 </section>
 
 <!-- 7 Reform -->
@@ -366,6 +390,10 @@ a{color:var(--un)}
   <h2>Quiz</h2>
   <div class="sort" id="quiz"></div>
   <p class="score" id="quizScore"></p>
+  <div class="card next4">
+    <span class="sn">4</span>
+    <div><h3 style="margin-top:0">Weiter mit AB2</h3><p>Die UN in der Krise: Lies die Materialien M1 bis M4 und bearbeite die Aufgaben. Kapitel 7 des Labors hilft dir bei den Reformmodellen.</p><a class="btn primary" href="un-und-nato/Q3.1_UN-NATO_AB2_UN-Reform.pdf" target="_blank" rel="noopener">AB2 öffnen <span class="note">PDF</span></a></div>
+  </div>
 </section>
 
 <div class="next">
@@ -378,7 +406,7 @@ a{color:var(--un)}
   <ul>
     <li><b>Einbettung:</b> KCGO Politik und Wirtschaft (Fassung vom 21.04.2026), Themenfeld Q3.1 „Internationale Konflikte und Konfliktbearbeitung in einer differenzierten Staatenwelt“, grundlegendes Niveau: Möglichkeiten und Grenzen, Verfahren und Akteure kollektiver Konfliktbearbeitung und Friedenssicherung im Rahmen internationaler Institutionen und Bündnisse (insbesondere Vereinte Nationen inklusive UN-Charta, NATO). Kapitel 7 berührt außerdem Ziele und Strategien deutscher Außen- und Sicherheitspolitik.</li>
     <li><b>Fachkategorien:</b> Institutionen, politische Herrschaft und Ordnung (Kapitel 3 bis 6), Konflikte und Legitimation (Kapitel 4, 7), Interessen und Bedürfnisse sowie Wertebezug (Kapitel 4, 7), Gewordenheit (Kapitel 1, 5), politische Gestaltung (Kapitel 7).</li>
-    <li><b>Einsatz:</b> Das Tool folgt dem Lehrervortrag „Vereinte Nationen und NATO“ und den Arbeitsblättern AB1 (Vergleichstabelle, Transferaufgabe Ukrainekrieg) und AB2 (Stubbs Rede, Reform des Sicherheitsrats, Wahl 2026). Kapitel 6 enthält die Lösung zu AB1 zum Aufdecken, Kapitel 7 die Hintergründe zu M2 bis M4.</li>
+    <li><b>Ablauf:</b> 1. Präsentation (Lehrervortrag), 2. AB1 (Vergleichstabelle, Transferaufgabe Ukrainekrieg), 3. Vertiefung im Labor, 4. AB2 (Stubbs Rede, Reform des Sicherheitsrats, Wahl 2026, Schreibaufgabe). Kapitel 6 des Labors enthält die Lösung zu AB1 zum Aufdecken, Kapitel 7 die Hintergründe zu M2 bis M4 von AB2.</li>
     <li><b>Abstimmungslabor:</b> vereinfacht. Verfahrensfragen (z. B. Tagesordnung) brauchen ebenfalls 9 Stimmen, dort gibt es aber kein Veto. Die Szenarien eignen sich für die Frage, warum Enthaltungen im Rat ein politisches Signal sind.</li>
     <li><b>Reformmodelle:</b> G4-Modell nach dem Resolutionsentwurf von 2005 (25 Sitze), afrikanische Position nach dem Ezulwini-Konsens (26 Sitze), Uniting for Consensus mit Italien, Stubb nach seiner Rede vom 22.09.2026 (keine Gesamtzahl genannt).</li>
     <li><b>Leistungskurs:</b> Anknüpfung an die Theorien der internationalen Politik: Kollektive Sicherheit folgt eher idealistischen und institutionalistischen Annahmen, Bündnisbildung zur Abschreckung eher realistischen.</li>
@@ -413,6 +441,7 @@ nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;cons
 const nextBtn=document.getElementById('nextBtn');
 function upd(){const n=secs.find(s=>s.hidden);nextBtn.disabled=!n;nextBtn.style.opacity=n?1:.5}
 nextBtn.onclick=()=>{const n=secs.find(s=>s.hidden);if(n){n.hidden=false;navUpd();upd();n.scrollIntoView({behavior:'smooth'})}};
+document.getElementById('laborGo').onclick=e=>{e.preventDefault();document.getElementById('labor').scrollIntoView({behavior:'smooth'})};
 document.getElementById('allBtn').onclick=()=>{secs.forEach(s=>s.hidden=false);navUpd();upd()};
 navUpd();
 
