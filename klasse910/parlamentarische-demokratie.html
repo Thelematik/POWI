@@ -122,6 +122,10 @@ ul.dl li{display:flex;justify-content:space-between;gap:10px;align-items:center;
 .opt{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:7px;padding:6px 10px;min-height:40px;cursor:pointer;font-size:.88rem}
 .opt.right{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
 .opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.opt.cat-ok{background:var(--green-soft);border:2px solid var(--green);color:var(--green);font-weight:700}
+.opt.cat-mid{background:var(--gold-soft);border:2px solid var(--gold);color:var(--gold);font-weight:700}
+.opt.cat-bad{background:var(--red-soft);border:2px solid var(--red);color:var(--red);font-weight:700}
+.opt.miss{border-style:dashed;text-decoration:line-through;opacity:.75}
 .opt.mid{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:600}
 .fb{font-size:.88rem;color:var(--muted)}
 .fb:empty{display:none}
@@ -487,12 +491,15 @@ secs.forEach(s=>io.observe(s));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function flips(id,arr){const box=$(id);box.innerHTML=arr.map(([a,b])=>`<button class="flip" aria-expanded="false"><b>${a}</b><span class="hint">antippen</span><span class="back">${b}</span></button>`).join('');box.onclick=e=>{const f=e.target.closest('.flip');if(!f)return;f.classList.toggle('open');f.setAttribute('aria-expanded',f.classList.contains('open'))}}
 /* Zuordnungsaufgabe: items [text, richtigeOptionIndex, feedback, (optional) teilweiseRichtigIndex] */
-function sorter(id,opts,items,scoreId){const box=$(id);let ok=0,done=0;
+function sorter(id,opts,items,scoreId,cats){const box=$(id);let ok=0,done=0;
  box.innerHTML=items.map((x,i)=>`<div class="item" data-i="${i}"><p>${x[0]}</p><span class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
  box.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const it=b.closest('.item');if(it.dataset.done)return;const x=items[it.dataset.i],j=+b.dataset.j;it.dataset.done=1;done++;
   const fb=it.querySelector('.fb');
-  if(j===x[1]){ok++;b.classList.add('right');fb.innerHTML='<b class="ok">Richtig.</b> '+x[2]}
-  else{b.classList.add('wrong');it.querySelectorAll('.opt')[x[1]].classList.add('right');fb.innerHTML='<b class="no">Nicht ganz.</b> '+x[2]}
+  const good=it.querySelectorAll('.opt')[x[1]];
+  if(cats){good.classList.add('cat-'+cats[x[1]]);good.textContent='✓ '+good.textContent;if(j!==x[1]){b.classList.add('miss');b.textContent='✗ '+b.textContent}}
+  else{good.classList.add('right');if(j!==x[1])b.classList.add('wrong')}
+  if(j===x[1]){ok++;fb.innerHTML='<b class="ok">Richtig.</b> '+x[2]}
+  else{fb.innerHTML='<b class="no">Nicht ganz.</b> '+x[2]}
   if(scoreId)$(scoreId).textContent=`${ok} von ${done} richtig`+(done===items.length?(ok===items.length?'. Alles richtig!':'.'):'')}}
 document.querySelectorAll('[data-scale]').forEach(sc=>sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...sc.children].forEach(x=>x.classList.toggle('on',x===b))});
 
@@ -532,7 +539,7 @@ sorter('lobbyCases',LO,[
  ['Eine Ministerin wechselt kurz nach ihrem Ausscheiden in den Vorstand eines Unternehmens, für das sie zuvor zuständig war.',1,'Das ist nicht verboten, aber umstritten. Die Bundesregierung kann eine Wartezeit von bis zu 18 Monaten verlangen.'],
  ['Ein Abgeordneter erhält von einem Unternehmen ein hohes Honorar als „Berater“ und setzt sich danach im Bundestag für ein Gesetz ein, das genau diesem Unternehmen nützt.',2,'Bezahlte Lobbyarbeit ist Abgeordneten seit 2021 verboten. Hier wird Einfluss gekauft.'],
  ['Eine Agentur trifft sich regelmäßig mit Abgeordneten im Auftrag eines Konzerns, trägt sich aber nicht ins Lobbyregister ein.',2,'Wer regelmäßig Lobbyarbeit macht, muss sich eintragen. Verstöße können mit Bußgeld bestraft werden.']
-],'lobbyScore');
+],'lobbyScore',['ok','mid','bad']);
 
 /* 4.1.3 Beteiligung */
 const FO=[
