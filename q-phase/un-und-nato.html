@@ -404,8 +404,9 @@ const paint=()=>{if(!root.getAttribute('data-theme'))root.setAttribute('data-the
 const saved=store.get(KEY);if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
 mq.addEventListener('change',()=>{if(!store.get(KEY)){root.removeAttribute('data-theme');paint()}});
 themeBtn.onclick=()=>{const t=curDark()?'light':'dark';root.setAttribute('data-theme',t);store.set(KEY,t);paint()};
-document.getElementById('presBtn').onclick=async()=>{root.setAttribute('data-theme','light');paint();try{if(!document.fullscreenElement)await root.requestFullscreen();else await document.exitFullscreen()}catch(e){}};
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){root.setAttribute('data-theme','light');paint()}});
+document.getElementById('presBtn').onclick=async()=>{try{if(!document.fullscreenElement)await root.requestFullscreen();else await document.exitFullscreen()}catch(e){}};
+/* Präsentation: im Vollbild immer hell, danach wieder gemerkte Wahl oder Systemeinstellung */
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)root.setAttribute('data-theme','light');else{const s=store.get(KEY);root.setAttribute('data-theme',s==='dark'||s==='light'?s:(mq.matches?'dark':'light'))}paint()});
 
 /* Kapitel */
 const secs=[...document.querySelectorAll('section.ch')];
