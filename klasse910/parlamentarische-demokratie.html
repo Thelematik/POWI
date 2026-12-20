@@ -349,15 +349,16 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   </div>
 </section>
 
-<section class="ch" id="opposition" data-t="Opposition" data-g="4.2">
+<section class="ch" id="bundestag" data-t="Bundestag" data-g="4.2">
   <div class="part">4.2 Die Verfassungsorgane im Gesetzgebungsprozess</div>
-  <div class="chn">4.2.1</div>
-  <h2>Welche Rechte erreicht die Opposition?</h2>
-  <p>Wähle Oppositionsfraktionen aus. Manche Rechte hat jede Fraktion, für andere braucht man einen Anteil aller 630 Abgeordneten.</p>
-  <div class="pchips" id="oppChips"></div>
-  <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap"><span class="big" id="oppSum">0</span><span class="note">von 630 Sitzen ausgewählt</span></div>
-  <div class="rights" id="oppRights"></div>
-  <p class="note">Eine Fraktion braucht mindestens 5 % der Abgeordneten (32). Der SSW hat nur einen Sitz und bildet keine Fraktion.</p>
+  <div class="chn">4.2.3</div>
+  <h2>Mehrheiten finden: der Koalitionsrechner</h2>
+  <p>Keine Partei hat allein die Mehrheit. Wähle Fraktionen aus, bis mindestens <span class="num">316</span> Sitze zusammenkommen (Kanzlermehrheit).</p>
+  <div class="pchips" id="koaChips"></div>
+  <div class="barwrap"><div class="bar" id="koaBar"><span class="mark" style="left:50.16%"></span></div><span class="ml" style="left:50.16%">316 Sitze</span></div>
+  <p><span class="big" id="koaSum">0</span> <span class="note">Sitze</span> · <span class="verdict" id="koaVerdict"></span></p>
+  <svg class="parl" id="parlKoa" viewBox="0 0 400 215" role="img" aria-label="Sitzverteilung im Bundestag mit ausgewählter Koalition"></svg>
+  <p class="note">Sitze nach dem amtlichen Endergebnis der Bundestagswahl 2025, dazu 1 Sitz für den SSW. Rechnerisch gibt es mehrere Mehrheiten. Politisch kommen nur Bündnisse in Frage, deren Parteien zusammenarbeiten wollen; alle anderen Fraktionen haben eine Zusammenarbeit mit der AfD ausgeschlossen.</p>
 </section>
 
 <section class="ch" id="regierung" data-t="Bundesregierung" data-g="4.2">
@@ -368,15 +369,14 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <p class="score" id="prScore"></p>
 </section>
 
-<section class="ch" id="bundestag" data-t="Bundestag" data-g="4.2">
-  <div class="chn">4.2.3</div>
-  <h2>Mehrheiten finden: der Koalitionsrechner</h2>
-  <p>Keine Partei hat allein die Mehrheit. Wähle Fraktionen aus, bis mindestens <span class="num">316</span> Sitze zusammenkommen (Kanzlermehrheit).</p>
-  <div class="pchips" id="koaChips"></div>
-  <div class="barwrap"><div class="bar" id="koaBar"><span class="mark" style="left:50.16%"></span></div><span class="ml" style="left:50.16%">316 Sitze</span></div>
-  <p><span class="big" id="koaSum">0</span> <span class="note">Sitze</span> · <span class="verdict" id="koaVerdict"></span></p>
-  <svg class="parl" id="parlKoa" viewBox="0 0 400 215" role="img" aria-label="Sitzverteilung im Bundestag mit ausgewählter Koalition"></svg>
-  <p class="note">Sitze nach dem amtlichen Endergebnis der Bundestagswahl 2025, dazu 1 Sitz für den SSW. Rechnerisch gibt es mehrere Mehrheiten. Politisch kommen nur Bündnisse in Frage, deren Parteien zusammenarbeiten wollen; alle anderen Fraktionen haben eine Zusammenarbeit mit der AfD ausgeschlossen.</p>
+<section class="ch" id="opposition" data-t="Opposition" data-g="4.2">
+  <div class="chn">4.2.1</div>
+  <h2>Welche Rechte erreicht die Opposition?</h2>
+  <p>Wähle Oppositionsfraktionen aus. Manche Rechte hat jede Fraktion, für andere braucht man einen Anteil aller 630 Abgeordneten.</p>
+  <div class="pchips" id="oppChips"></div>
+  <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap"><span class="big" id="oppSum">0</span><span class="note">von 630 Sitzen ausgewählt</span></div>
+  <div class="rights" id="oppRights"></div>
+  <p class="note">Eine Fraktion braucht mindestens 5 % der Abgeordneten (32). Der SSW hat nur einen Sitz und bildet keine Fraktion.</p>
 </section>
 
 <section class="ch" id="bundesrat" data-t="Bundesrat" data-g="4.2">
@@ -450,6 +450,7 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <summary>Hinweise für Lehrkräfte</summary>
   <ul>
     <li><b>Aufbau:</b> Die Einheit läuft über 15 Arbeitsblätter entlang des Schulbuchkapitels 4 „Die parlamentarische Demokratie in Deutschland“ (4.1.1 bis 4.1.4 und 4.2.1 bis 4.2.7, je ein „Was wir wissen“, Einstieg und „Digital aktiv: Erklärfilm“). Jedes Arbeitsblatt hat Infotexte (M1, M2 …), Arbeitsaufträge mit Sozialform, Zeit und Anforderungsbereich sowie einen QR-Code, der direkt auf den passenden Abschnitt dieser Seite führt (z. B. <code>#wahl</code>, <code>#bundesrat</code>, <code>#gesetz</code>). Die Word-Fassungen lassen sich anpassen.</li>
+    <li><b>Reihenfolge:</b> Die Nummern entsprechen dem Schulbuch, Teil 4.2 ist aber in der Reihenfolge Bundestag (4.2.3), Bundesregierung (4.2.2), Opposition (4.2.1), Bundesrat, Bundespräsident, Gesetzgebung, Gewaltenteilung angeordnet: Erst lernt die Klasse Parlament und Regierung kennen, dann deren Gegenüber.</li>
     <li><b>Ausblick Oberstufe:</b> Die Themen werden in der Q1 vertieft, vor allem in Q1.1 (Verfassung und Verfassungswirklichkeit: Gesetzgebungsprozess, Spannungsfeld Exekutive und Legislative, Rolle des Bundesrates), Q1.2 (Parteiendemokratie, Wahlen, Regierungsbildung) und Q1.5 (Gemeinwohl und organisierte Interessen).</li>
     <li><b>Modellrechnung „ohne Hürde“:</b> Sainte-Laguë-Verfahren auf Bundesebene mit gerundeten Zweitstimmenanteilen der Parteien ab 0,7 % (BSW 4,98 %, FDP 4,3 %, Freie Wähler 1,5 %, Tierschutzpartei 1,0 %, Volt 0,7 %); kleinere Parteien sind weggelassen, der SSW-Sitz bleibt. „Mit Hürde“ zeigt das amtliche Ergebnis.</li>
     <li><b>Stand Dezember 2026:</b> Wahlrecht von 2023 unverändert (630 Sitze, Zweitstimmendeckung, Grundmandatsklausel); Sitzzahlen nach dem amtlichen Endergebnis 2025, durch Fraktionswechsel einzelner Abgeordneter können die aktuellen Fraktionsstärken leicht abweichen. Bundesratspräsident seit 1.11.2026 Hendrik Wüst. Bundesversammlung am 30.01.2027; danach Arbeitsblatt 4.2.5 aktualisieren.</li>
@@ -722,7 +723,7 @@ const QZ=[
   $('quizScore').textContent=`${ok} von ${done} richtig`+(done===QZ.length?(ok>=10?'. Stark!':'. Schau dir die Kapitel noch einmal an.'):'')}})();
 
 /* Arbeitsblätter */
-const AB=[['PD_4.0_Einstieg','4 Einstieg: Was heißt parlamentarische Demokratie?'],['PD_4.1.1_Parteien','4.1.1 Parteien'],['PD_4.1.2_Lobbyismus','4.1.2 Lobbyismus'],['PD_4.1.3_Beteiligung','4.1.3 Beteiligungsmöglichkeiten'],['PD_4.1.4_Bundestagswahl','4.1.4 Die Bundestagswahl'],['PD_4.1_Was_wir_wissen','4.1 Was wir wissen'],['PD_4.2.1_Opposition','4.2.1 Opposition'],['PD_4.2.2_Bundesregierung','4.2.2 Bundesregierung'],['PD_4.2.3_Bundestag','4.2.3 Bundestag'],['PD_4.2.4_Bundesrat','4.2.4 Föderalismus und Bundesrat'],['PD_4.2.5_Bundespraesident','4.2.5 Bundespräsident'],['PD_4.2.6_Gesetzgebung','4.2.6 Gesetzgebung'],['PD_4.2.7_Gewaltenteilung','4.2.7 Gewaltenteilung'],['PD_4.2_Was_wir_wissen','4.2 Was wir wissen'],['PD_4_Digital_aktiv_Erklaerfilm','Digital aktiv: Erklärfilm']];
+const AB=[['PD_4.0_Einstieg','4 Einstieg: Was heißt parlamentarische Demokratie?'],['PD_4.1.1_Parteien','4.1.1 Parteien'],['PD_4.1.2_Lobbyismus','4.1.2 Lobbyismus'],['PD_4.1.3_Beteiligung','4.1.3 Beteiligungsmöglichkeiten'],['PD_4.1.4_Bundestagswahl','4.1.4 Die Bundestagswahl'],['PD_4.1_Was_wir_wissen','4.1 Was wir wissen'],['PD_4.2.3_Bundestag','4.2.3 Bundestag'],['PD_4.2.2_Bundesregierung','4.2.2 Bundesregierung'],['PD_4.2.1_Opposition','4.2.1 Opposition'],['PD_4.2.4_Bundesrat','4.2.4 Föderalismus und Bundesrat'],['PD_4.2.5_Bundespraesident','4.2.5 Bundespräsident'],['PD_4.2.6_Gesetzgebung','4.2.6 Gesetzgebung'],['PD_4.2.7_Gewaltenteilung','4.2.7 Gewaltenteilung'],['PD_4.2_Was_wir_wissen','4.2 Was wir wissen'],['PD_4_Digital_aktiv_Erklaerfilm','Digital aktiv: Erklärfilm']];
 $('abList').innerHTML=AB.map(([f,t])=>`<li><span>${t}</span><span class="dlinks"><a href="parlamentarische-demokratie/${f}.pdf" download>PDF</a><a href="parlamentarische-demokratie/${f}.docx" download>Word</a></span></li>`).join('');
 
 }
