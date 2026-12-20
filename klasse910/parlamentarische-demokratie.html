@@ -156,9 +156,9 @@ ul.dl li{display:flex;justify-content:space-between;gap:10px;align-items:center;
 .item{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .item>p{margin:0}
 .opts{display:flex;flex-wrap:wrap;gap:5px}
-.opt{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:7px;padding:6px 10px;min-height:40px;cursor:pointer;font-size:.88rem}
-.opt.right{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
-.opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.opt{flex:none;max-width:100%;white-space:normal;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:7px;padding:6px 10px;min-height:40px;cursor:pointer;font-size:.88rem}
+.opt.is-right{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+.opt.is-wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
 .opt.cat-ok{background:var(--green-soft);border:2px solid var(--green);color:var(--green);font-weight:700}
 .opt.cat-mid{background:var(--gold-soft);border:2px solid var(--gold);color:var(--gold);font-weight:700}
 .opt.cat-bad{background:var(--red-soft);border:2px solid var(--red);color:var(--red);font-weight:700}
@@ -166,7 +166,7 @@ ul.dl li{display:flex;justify-content:space-between;gap:10px;align-items:center;
 .opt.cat-exe{background:var(--gold-soft);border:2px solid var(--gold);color:var(--gold);font-weight:700}
 .opt.cat-jud{background:var(--red-soft);border:2px solid var(--red);color:var(--red);font-weight:700}
 .opt.miss{border-style:dashed;text-decoration:line-through;opacity:.75}
-.opt.mid{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:600}
+.opt.is-mid{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:600}
 .fb{font-size:.88rem;color:var(--muted)}
 .fb:empty{display:none}
 .score{font-weight:700;font-size:1.05rem}
@@ -570,8 +570,8 @@ function sorter(id,opts,items,scoreId,cats){const box=$(id);let ok=0,done=0;
   const fb=it.querySelector('.fb');
   const good=it.querySelectorAll('.opt')[x[1]];
   if(cats){good.classList.add('cat-'+cats[x[1]]);good.textContent='✓ '+good.textContent;if(j!==x[1]&&x[3]===j){b.classList.add('cat-'+cats[j]);b.textContent='(✓) '+b.textContent}else if(j!==x[1]){b.classList.add('miss');b.textContent='✗ '+b.textContent}}
-  else{good.classList.add('right');if(j!==x[1])b.classList.add('wrong')}
-  if(j!==x[1]&&x[3]===j){b.classList.remove('wrong');if(!cats)b.classList.add('mid');ok++;fb.innerHTML='<b style="color:var(--gold)">Auch vertretbar.</b> '+x[2]}
+  else{good.classList.add('is-right');if(j!==x[1])b.classList.add('is-wrong')}
+  if(j!==x[1]&&x[3]===j){b.classList.remove('is-wrong');if(!cats)b.classList.add('is-mid');ok++;fb.innerHTML='<b style="color:var(--gold)">Auch vertretbar.</b> '+x[2]}
   else if(j===x[1]){ok++;fb.innerHTML='<b class="ok">Richtig.</b> '+x[2]}
   else{fb.innerHTML='<b class="no">Nicht ganz.</b> '+x[2]}
   if(scoreId)$(scoreId).textContent=`${ok} von ${done} richtig`+(done===items.length?(ok===items.length?'. Alles richtig!':'.'):'')}}
@@ -782,7 +782,7 @@ sorter('gewalten',['Legislative','Exekutive','Judikative'],[
  ['Hessischer Landtag',0,'Er beschließt die Landesgesetze, z. B. das Schulgesetz.'],
  ['Amtsgericht Hanau',2,'Gerichte sprechen Recht, unabhängig von Regierung und Parlament.'],
  ['Bundesrat',0,'Als Organ wirkt er an der Gesetzgebung mit (Legislative). Seine Mitglieder kommen aber aus den Landesregierungen, also aus der Exekutive. Der Bundesrat ist deshalb ein Beispiel für Gewaltenverschränkung.',1]
-],'gwScore',['leg','exe','jud']);
+],'gwScore');
 
 /* Schaubild Organe */
 const ORG={
@@ -830,7 +830,7 @@ const QZ=[
 (function(){const box=$('quizBox');let ok=0,done=0;
  box.innerHTML=QZ.map((x,i)=>`<div class="item" data-i="${i}"><p><b>${i+1}.</b> ${x[0]}</p><span class="opts">${x[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</span><span class="fb"></span></div>`).join('');
  box.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const it=b.closest('.item');if(it.dataset.done)return;const x=QZ[it.dataset.i],j=+b.dataset.j;it.dataset.done=1;done++;
-  if(j===x[2]){ok++;b.classList.add('right');it.querySelector('.fb').innerHTML='<b class="ok">Richtig.</b>'}else{b.classList.add('wrong');it.querySelectorAll('.opt')[x[2]].classList.add('right');it.querySelector('.fb').innerHTML='<b class="no">Leider falsch.</b>'}
+  if(j===x[2]){ok++;b.classList.add('is-right');it.querySelector('.fb').innerHTML='<b class="ok">Richtig.</b>'}else{b.classList.add('is-wrong');it.querySelectorAll('.opt')[x[2]].classList.add('is-right');it.querySelector('.fb').innerHTML='<b class="no">Leider falsch.</b>'}
   $('quizScore').textContent=`${ok} von ${done} richtig`+(done===QZ.length?(ok>=10?'. Stark!':'. Schau dir die Kapitel noch einmal an.'):'')}})();
 
 /* Arbeitsblätter */
