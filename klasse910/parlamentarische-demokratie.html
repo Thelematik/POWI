@@ -105,6 +105,41 @@ ul.dl li{display:flex;justify-content:space-between;gap:10px;align-items:center;
 .dlinks{display:flex;gap:6px}
 .dlinks a{font-size:.82rem;border:1px solid var(--line);border-radius:7px;padding:4px 10px;text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
 .dlinks a:hover{border-color:var(--blue)}
+/* Mitglieder */
+.mbars{display:grid;gap:6px;margin:10px 0}
+.mrow{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:.9rem}
+.mrow .tr{height:22px;background:var(--paper2);border-radius:4px;overflow:hidden}
+.mrow .tr i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0;transition:width .4s}
+.mrow .tr i.old{background:var(--muted);opacity:.55}
+.mrow .num{text-align:right;white-space:nowrap;font-size:.82rem}
+.mrow.pair .tr{height:12px}.mrow.pair .tr+.tr{margin-top:3px}
+.mrow .lbl{font-weight:600}
+.keyrow{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.keyrow span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--k);margin-right:5px;vertical-align:-1px}
+@media(max-width:560px){.mrow{grid-template-columns:5.2em minmax(0,1fr) 4.6em;font-size:.82rem}}
+/* Wahlkreis-Rechner */
+.wk{display:grid;gap:5px;margin:10px 0}
+.wkr{display:grid;grid-template-columns:2em minmax(0,1fr) 4.5em 5.5em;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.9rem}
+.wkr .ic{font-weight:700;text-align:center}
+.wkr.in{border-color:var(--green);background:var(--green-soft)}.wkr.in .ic{color:var(--green)}
+.wkr.out{border-color:var(--red);background:var(--red-soft)}.wkr.out .ic{color:var(--red)}
+.wkr .st{font-size:.78rem;color:var(--muted);text-align:right}
+@media(max-width:560px){.wkr{grid-template-columns:1.6em minmax(0,1fr) 3.8em 4.2em}}
+.range{width:100%;accent-color:var(--blue);min-height:36px}
+@media (hover:none){.range{touch-action:pan-y}}
+/* Schaubild Organe */
+.org{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.org .colh{font-family:"Source Code Pro",monospace;font-size:.72rem;text-align:center;color:var(--k);font-weight:600}
+.onode{border:2px solid var(--line);border-top:5px solid var(--k);background:var(--paper);border-radius:9px;padding:8px;min-height:64px;cursor:pointer;color:var(--ink);text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.onode b{font-family:"Source Serif 4",serif;font-size:.95rem;line-height:1.15}
+.onode small{font-size:.72rem;color:var(--muted)}
+.onode.sel{background:var(--blue-soft);border-color:var(--blue)}
+.onode.rel{border-color:var(--red);background:var(--red-soft)}
+.onode.dim{opacity:.4}
+.onode.wide{grid-column:1/-1}
+.orgout dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}
+.orgout dt{color:var(--muted);font-size:.86rem}.orgout dd{margin:0}
+@media(max-width:560px){.onode b{font-size:.78rem;hyphens:manual}.onode small{display:none}.orgout dl{grid-template-columns:minmax(0,1fr)}.orgout dt{margin-top:6px}}
 /* Karten zum Umdrehen */
 .flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:10px 0}
 .flip{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px;cursor:pointer;text-align:left;min-height:96px;color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
@@ -281,6 +316,13 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <h2>Welche Aufgaben haben Parteien?</h2>
   <p>Tippe auf eine Karte, um die Erklärung aufzudecken. Überlege vorher, was gemeint sein könnte.</p>
   <div class="flips" id="partyTasks"></div>
+  <h3>Wie viele Menschen sind Mitglied einer Partei?</h3>
+  <div class="seg" id="memSeg"><button data-v="ges" class="on">Alle Parteien seit 1990</button><button data-v="par">Einzelne Parteien 1990 und 2024</button></div>
+  <div id="memKey" class="keyrow" style="margin-top:8px"></div>
+  <div class="mbars" id="memBars"></div>
+  <p class="note" id="memNote"></p>
+  <div class="card" style="margin-top:6px"><b>Wer ist Mitglied?</b> Ende 2024 waren nur rund <span class="num">1,6</span> % der Menschen ab 16 Jahren Mitglied einer Partei. Die Mitglieder der SPD sind im Durchschnitt <span class="num">62</span> Jahre alt, bei SPD, CDU und CSU ist mehr als die Hälfte über 60. Die jüngste Partei ist Die Linke mit durchschnittlich <span class="num">45</span> Jahren; bei ihr ist fast jedes dritte Mitglied unter 30.</div>
+  <p class="note">Quelle: Oskar Niedermayer, Parteimitglieder in Deutschland, Version 2025 (FU Berlin), Stand jeweils 31.12. Werte für 1990 rückgerechnet; die Angaben für Ostdeutschland 1990 sind unsicher. AfD erst seit 2013, BSW ohne Angabe.</p>
   <p class="note" style="margin-top:10px">Mein Urteil: Ist Parteimitgliedschaft noch zeitgemäß?</p>
   <div class="scale" data-scale><button>ja</button><button>eher ja</button><button>unent­schieden</button><button>eher nein</button><button>nein</button></div>
 </section>
@@ -318,7 +360,7 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
       <label class="chk"><input type="checkbox"> Zahlen und Beispiele haben eine Quelle.</label>
       <label class="chk"><input type="checkbox"> Ich habe geprüft, ob es schon eine ähnliche Petition gibt.</label>
     </div>
-    <button class="btn small" data-print="petition" data-title="Entwurf einer Petition" data-prev="petPrev">Petition drucken</button>
+    <button class="btn small" id="petCopy">Text kopieren</button> <button class="btn small" data-print="petition" data-title="Entwurf einer Petition" data-prev="petPrev">Petition drucken</button>
     <span class="note">Übung: Hier wird nichts abgeschickt oder gespeichert.</span>
   </div>
 </section>
@@ -346,6 +388,14 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
     <svg class="parl" id="parlWahl" viewBox="0 0 400 215" role="img" aria-label="Sitzverteilung als Halbkreis"></svg>
     <div class="legend" id="legWahl"></div>
     <p class="note" id="wahlNote" style="margin:6px 0 0"></p>
+  </div>
+  <h3>Wahlkreis gewonnen, trotzdem kein Sitz?</h3>
+  <p>Partei X hat in einem Bundesland acht Wahlkreise gewonnen (Liste unten, mit dem Erststimmenanteil ihrer Gewinner). Wie viele Sitze sie dort bekommt, hängt aber an ihren Zweitstimmen. Die Sitze gehen zuerst an die Wahlkreisgewinner mit dem höchsten Erststimmenanteil. Verschiebe den Regler.</p>
+  <div class="card">
+    <label for="wkSl" style="display:flex;justify-content:space-between;gap:10px;font-weight:600"><span>Sitze für Partei X nach Zweitstimmen</span><span class="num" id="wkN"></span></label>
+    <input type="range" class="range" id="wkSl" min="3" max="14" value="6">
+    <div class="wk" id="wkList"></div>
+    <p class="verdict" id="wkOut" style="margin:6px 0 0"></p>
   </div>
 </section>
 
@@ -422,6 +472,23 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <h3>Welche Gewalt? Ordne zu.</h3>
   <div class="sort" id="gewalten"></div>
   <p class="score" id="gwScore"></p>
+  <h3>Wer wählt und kontrolliert wen? Tippe auf ein Organ.</h3>
+  <div class="org" id="org">
+    <div class="colh" style="--k:var(--blue)">Legislative</div><div class="colh" style="--k:var(--gold)">Exekutive</div><div class="colh" style="--k:var(--red)">Judikative</div>
+    <button class="onode" data-o="bt" style="--k:var(--blue)"><b>Bundestag</b><small>630 Abgeordnete</small></button>
+    <button class="onode" data-o="br" style="--k:var(--gold)"><b>Bundes&shy;regierung</b><small>Kanzler/in, Minister/innen</small></button>
+    <button class="onode" data-o="bverfg" style="--k:var(--red);grid-row:span 2"><b>Bundes&shy;verfassungs&shy;gericht</b><small>16 Richter/innen</small></button>
+    <button class="onode" data-o="brat" style="--k:var(--blue)"><b>Bundesrat</b><small>16 Länder, 69 Stimmen</small></button>
+    <button class="onode" data-o="bp" style="--k:var(--gold)"><b>Bundes&shy;präsident/in</b><small>Staatsoberhaupt</small></button>
+    <button class="onode" data-o="lt" style="--k:var(--blue)"><b>Landtage</b><small>z. B. Hessischer Landtag</small></button>
+    <button class="onode" data-o="lr" style="--k:var(--gold)"><b>Landes&shy;regierungen</b><small>z. B. Hessen</small></button>
+    <div></div>
+    <div class="colh wide" style="--k:var(--muted);grid-column:1/-1">außerhalb der drei Gewalten</div>
+    <button class="onode" data-o="bv" style="--k:var(--muted)"><b>Bundes&shy;versammlung</b><small>tritt nur zur Wahl zusammen</small></button>
+    <button class="onode" data-o="presse" style="--k:var(--muted);grid-column:span 2"><b>Presse und Öffentlichkeit</b><small>„vierte Gewalt“</small></button>
+    <button class="onode wide" data-o="volk" style="--k:var(--ink)"><b>Wahlberechtigte</b><small>„Alle Staatsgewalt geht vom Volke aus.“</small></button>
+  </div>
+  <div class="card orgout" id="orgOut" aria-live="polite"><p class="note" style="margin:0">Tippe auf ein Organ. Rot markiert sind die Organe, mit denen es verbunden ist.</p></div>
   <h3>Der neue Dualismus</h3>
   <p>Im parlamentarischen System steht nicht „das Parlament“ der Regierung gegenüber, sondern die Opposition:</p>
   <div class="dual"><div class="gov"><b>Regierung + Regierungsfraktionen</b>Kanzler, Minister und die Mehrheit im Bundestag arbeiten zusammen.</div><div class="opp"><b>Opposition</b>kritisiert und kontrolliert.</div></div>
@@ -530,6 +597,19 @@ flips('partyTasks',[
  ['Bürger beteiligen','Parteien bieten Mitwirkung an: Mitglied werden, mitdiskutieren, Ämter übernehmen.'],
  ['Politische Bildung','Parteien informieren, erklären Politik und regen Diskussionen an.']]);
 
+/* Mitgliederentwicklung (Niedermayer 2025) */
+const de=x=>x.toLocaleString('de-DE');
+const MG=[[1990,2409624],[2010,1356456],[2015,1219563],[2020,1205014],[2021,1205271],[2022,1167678],[2023,1145100],[2024,1182155]];
+const MP=[['SPD',943402,357116],['CDU',789609,364202],['Die Linke',280882,58532],['CSU',186198,125153],['FDP',168217,67412],['Grüne',41316,155296],['AfD',null,51335]];
+function mem(v){const b=$('memBars');
+ if(v==='ges'){const mx=MG[0][1];$('memKey').innerHTML='';b.innerHTML=MG.map(([y,n])=>`<div class="mrow" title="${y}: ${de(n)} Mitglieder"><span class="lbl num">${y}</span><span class="tr"><i style="width:${n/mx*100}%"></i></span><span class="num">${(n/1e6).toFixed(2).replace('.',',')} Mio.</span></div>`).join('');
+  $('memNote').textContent='Seit 1990 hat sich die Zahl der Parteimitglieder etwa halbiert. 2024 stieg sie erstmals seit der Wiedervereinigung wieder an.'}
+ else{const mx=943402;$('memKey').innerHTML='<span style="--k:var(--muted)">1990</span><span style="--k:var(--blue)">2024</span>';
+  b.innerHTML=MP.map(([p,a,c])=>`<div class="mrow pair" title="${p}: 1990 ${a?de(a):'noch nicht gegründet'}, 2024 ${de(c)}"><span class="lbl">${p}</span><span><span class="tr" style="display:block"><i class="old" style="width:${a?a/mx*100:0}%"></i></span><span class="tr" style="display:block"><i style="width:${c/mx*100}%"></i></span></span><span class="num">${a?Math.round(a/1000)+'k':'0'}<br>${Math.round(c/1000)}k</span></div>`).join('');
+  $('memNote').textContent='k = Tausend. Die Linke 1990: PDS. Fast alle Parteien haben verloren, die SPD am stärksten. Die Grünen haben sich fast vervierfacht.'}
+ $('memSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
+$('memSeg').onclick=e=>{const x=e.target.closest('button');if(x)mem(x.dataset.v)};mem('ges');
+
 /* 4.1.2 Lobbyismus */
 const LO=['legitim','Grauzone','problematisch'];
 sorter('lobbyCases',LO,[
@@ -559,6 +639,7 @@ $('formsGrid').onclick=e=>{const b=e.target.closest('.fbtn');if(!b)return;[...$(
 const petUpd=()=>{const v=k=>$(k).value.trim();
  $('petPrev').textContent=`An: ${v('pe1')}\n\nPetition: ${v('pe2')||'[Titel]'}\n\nForderung:\n${v('pe3')||'[Der … möge beschließen, dass …]'}\n\nBegründung:\n${v('pe4')||'[Gründe]'}\n\nEingereicht von: ${v('pe5')||'[Name]'}`};
 ['pe1','pe2','pe3','pe4','pe5'].forEach(k=>$(k).addEventListener('input',petUpd));petUpd();
+$('petCopy').onclick=async()=>{const b=$('petCopy');try{await navigator.clipboard.writeText($('petPrev').textContent);b.textContent='Kopiert'}catch(e){b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Text kopieren',1800)};
 
 /* 4.1.4 Wahl */
 sorter('grundsaetze',['allgemein','unmittelbar','frei','gleich','geheim'],[
@@ -571,6 +652,14 @@ sorter('grundsaetze',['allgemein','unmittelbar','frei','gleich','geheim'],[
 const BI={1:'<h3 style="margin-top:0">Erststimme</h3><p>Deutschland ist in <b>299 Wahlkreise</b> eingeteilt. Mit der Erststimme wählst du eine Person aus deinem Wahlkreis. Wer die meisten Stimmen hat, gewinnt den Wahlkreis. Einen Sitz bekommt sie aber nur, wenn ihre Partei genug Zweitstimmen hat (Zweitstimmendeckung).</p><p class="note" style="margin:0">Hanau gehört zum Wahlkreis 179 (Hanau).</p>',
  2:'<h3 style="margin-top:0">Zweitstimme</h3><p>Mit der Zweitstimme wählst du eine <b>Partei</b>. Sie ist die wichtigere Stimme: Die Zweitstimmen entscheiden, wie viele der 630 Sitze jede Partei bekommt. Die Sitze gehen zuerst an die Wahlkreisgewinner der Partei, die übrigen an die Personen auf der Landesliste, der Reihe nach.</p>'};
 $('ballot').onclick=e=>{const h=e.target.closest('.hd');if(!h)return;$('ballot').querySelectorAll('.hd').forEach(x=>x.classList.toggle('on',x===h));$('ballotInfo').innerHTML=BI[h.dataset.s]};
+
+/* Wahlkreis-Rechner */
+const WK=[['Wahlkreis 1',41.2],['Wahlkreis 2',38.7],['Wahlkreis 3',36.9],['Wahlkreis 4',35.4],['Wahlkreis 5',33.8],['Wahlkreis 6',31.5],['Wahlkreis 7',29.9],['Wahlkreis 8',27.6]];
+function wk(){const n=+$('wkSl').value;$('wkN').textContent=n;
+ $('wkList').innerHTML=WK.map(([w,p],i)=>{const ok=i<n;return `<div class="wkr ${ok?'in':'out'}"><span class="ic">${ok?'✓':'✗'}</span><span>${w}</span><span class="num">${p.toFixed(1).replace('.',',')} %</span><span class="st">${ok?'Sitz':'kein Sitz'}</span></div>`}).join('');
+ const lost=Math.max(0,WK.length-n),list=Math.max(0,n-WK.length);
+ $('wkOut').innerHTML=lost?`<span class="no">${lost} Wahlkreisgewinner ${lost===1?'bekommt':'bekommen'} keinen Sitz.</span> Ihre Wahlkreise haben dann keinen direkt gewählten Abgeordneten.`:`<span class="ok">Alle acht Wahlkreisgewinner ziehen ein.</span> ${list?`Dazu ${list===1?'kommt ein Sitz':'kommen '+list+' Sitze'} über die Landesliste.`:'Für die Landesliste bleibt kein Sitz.'}`}
+$('wkSl').addEventListener('input',wk);wk();
 
 /* Halbkreis-Diagramm */
 function seatPos(total){const rows=Math.max(4,Math.round(Math.sqrt(total/1.6)));const r0=.38,r1=1;const rad=[...Array(rows)].map((_,i)=>r0+(r1-r0)*i/(rows-1));const sum=rad.reduce((a,b)=>a+b,0);let n=rad.map(r=>Math.floor(total*r/sum));let rest=total-n.reduce((a,b)=>a+b,0);for(let i=rows-1;rest>0;i=(i-1+rows)%rows){n[i]++;rest--}
@@ -688,6 +777,22 @@ sorter('gewalten',['Legislative','Exekutive','Judikative'],[
  ['Amtsgericht Hanau',2,'Gerichte sprechen Recht, unabhängig von Regierung und Parlament.'],
  ['Bundesrat',0,'Er wirkt an der Gesetzgebung mit. Seine Mitglieder sind aber Teil der Landesregierungen, also eigentlich Exekutive. Ein Beispiel für Gewaltenverschränkung.']
 ],'gwScore');
+
+/* Schaubild Organe */
+const ORG={
+ volk:{w:'niemand: Von hier geht alle Staatsgewalt aus',wen:'Bundestag, Landtage (und damit indirekt alle anderen Organe)',k:'Bei jeder Wahl, dazu durch Presse und Öffentlichkeit.',r:['bt','lt','presse']},
+ bt:{w:'die Wahlberechtigten, alle vier Jahre',wen:'den Bundeskanzler; die Hälfte der Verfassungsrichter; stellt die Hälfte der Bundesversammlung',k:'kontrolliert die Bundesregierung (Anfragen, Untersuchungsausschüsse, Haushalt, Misstrauensvotum); wird vom Bundesverfassungsgericht kontrolliert',r:['volk','br','bverfg','bv','brat']},
+ br:{w:'der Bundestag wählt den Kanzler; die Minister ernennt der Bundespräsident auf Vorschlag des Kanzlers',wen:'niemanden',k:'wird vom Bundestag und vom Bundesverfassungsgericht kontrolliert; Gesetze brauchen ihre Gegenzeichnung',r:['bt','bp','bverfg']},
+ brat:{w:'nicht gewählt: Mitglieder der Landesregierungen',wen:'die Hälfte der Verfassungsrichter',k:'wirkt an der Gesetzgebung mit; Zustimmungsgesetze brauchen seine Mehrheit',r:['lr','bt','bverfg']},
+ bp:{w:'die Bundesversammlung, alle fünf Jahre',wen:'ernennt Kanzler, Minister und Bundesrichter',k:'prüft Gesetze vor der Ausfertigung; seine Handlungen brauchen die Gegenzeichnung der Regierung',r:['bv','br']},
+ bv:{w:'besteht aus allen Bundestagsabgeordneten und ebenso vielen von den Landtagen gewählten Mitgliedern',wen:'den Bundespräsidenten',k:'keine Kontrollaufgabe',r:['bt','lt','bp']},
+ bverfg:{w:'je zur Hälfte von Bundestag und Bundesrat, mit Zweidrittelmehrheit, für zwölf Jahre',wen:'niemanden',k:'kontrolliert alle anderen Organe: Es kann Gesetze für verfassungswidrig erklären',r:['bt','brat','br']},
+ lr:{w:'der Landtag wählt den Ministerpräsidenten oder die Ministerpräsidentin',wen:'niemanden',k:'entsendet Mitglieder in den Bundesrat',r:['lt','brat']},
+ lt:{w:'die Wahlberechtigten im Land',wen:'die Landesregierung; Mitglieder der Bundesversammlung',k:'kontrolliert die Landesregierung',r:['volk','lr','bv']},
+ presse:{w:'nicht gewählt, frei und unabhängig (Art. 5 GG)',wen:'niemanden',k:'berichtet, deckt auf, kritisiert; keine Staatsgewalt, aber eine wichtige Kontrolle',r:['volk','bt','br']}};
+$('org').onclick=e=>{const b=e.target.closest('.onode');if(!b)return;const o=ORG[b.dataset.o];
+ $('org').querySelectorAll('.onode').forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('rel',o.r.includes(x.dataset.o));x.classList.toggle('dim',x!==b&&!o.r.includes(x.dataset.o))});
+ $('orgOut').innerHTML=`<h3 style="margin-top:0">${b.querySelector('b').textContent.replace(/\u00ad/g,'')}</h3><dl><dt>Wer wählt es?</dt><dd>${o.w}</dd><dt>Wen wählt es?</dt><dd>${o.wen}</dd><dt>Kontrolle</dt><dd>${o.k}</dd></dl>`};
 
 /* Wissen 4.2 */
 flips('begriffe2',[
