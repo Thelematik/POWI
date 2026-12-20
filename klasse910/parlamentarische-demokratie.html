@@ -102,6 +102,8 @@ button.node{cursor:pointer;color:var(--ink);font:inherit;box-shadow:var(--shadow
 button.node.open{background:var(--blue-soft);border-color:var(--blue)}
 ul.dl{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
 ul.dl li{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+ul.dl li.dlh{display:block;background:none;border:0;padding:14px 0 2px;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:1.05rem;color:var(--ink)}
+ul.dl li.dlh:first-child{padding-top:0}
 .dlinks{display:flex;gap:6px}
 .dlinks a{font-size:.82rem;border:1px solid var(--line);border-radius:7px;padding:4px 10px;text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
 .dlinks a:hover{border-color:var(--blue)}
@@ -300,8 +302,8 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
 
 <nav class="kap" id="kapnav" aria-label="Kapitel"></nav>
 
-<section class="ch" id="start" data-t="Einstieg" data-g="4">
-  <div class="chn">4 · Einstieg</div>
+<section class="ch" id="start" data-t="Einstieg" data-g="0">
+  <div class="chn">Einstieg</div>
   <h2>Die Kette der Legitimation</h2>
   <p>In der parlamentarischen Demokratie wählt das Volk nur das Parlament. Alle anderen Ämter leiten sich davon ab. Tippe auf eine Station.</p>
   <div class="chainrow"><div>wählen ▸</div><div>wählt ▸</div><div>schlägt Minister vor ▸</div><div></div></div>
@@ -315,9 +317,9 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <div class="card" id="chainInfo" aria-live="polite" style="margin-top:14px"><p class="note" style="margin:0">Noch keine Station gewählt.</p></div>
 </section>
 
-<section class="ch" id="parteien" data-t="Parteien" data-g="4.1">
-  <div class="part">4.1 Der öffentliche Meinungsbildungsprozess</div>
-  <div class="chn">4.1.1</div>
+<section class="ch" id="parteien" data-t="Parteien" data-g="1">
+  <div class="part">1 Der öffentliche Meinungsbildungsprozess</div>
+  <div class="chn">1.1</div>
   <h2>Welche Aufgaben haben Parteien?</h2>
   <p>Tippe auf eine Karte, um die Erklärung aufzudecken. Überlege vorher, was gemeint sein könnte.</p>
   <div class="flips" id="partyTasks"></div>
@@ -332,16 +334,16 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <div class="scale" data-scale><button>ja</button><button>eher ja</button><button>unent­schieden</button><button>eher nein</button><button>nein</button></div>
 </section>
 
-<section class="ch" id="lobby" data-t="Lobbyismus" data-g="4.1">
-  <div class="chn">4.1.2</div>
+<section class="ch" id="lobby" data-t="Lobbyismus" data-g="1">
+  <div class="chn">1.2</div>
   <h2>Legitim, Grauzone oder problematisch?</h2>
   <p>Ordne die Fälle von Lobbyarbeit ein. Nach jeder Antwort bekommst du eine Rückmeldung.</p>
   <div class="sort" id="lobbyCases"></div>
   <p class="score" id="lobbyScore"></p>
 </section>
 
-<section class="ch" id="beteiligung" data-t="Beteiligung" data-g="4.1">
-  <div class="chn">4.1.3</div>
+<section class="ch" id="beteiligung" data-t="Beteiligung" data-g="1">
+  <div class="chn">1.3</div>
   <h2>Beteiligungsformen im Überblick</h2>
   <p>Tippe auf eine Form.</p>
   <div class="forms" id="formsGrid"></div>
@@ -370,8 +372,8 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   </div>
 </section>
 
-<section class="ch" id="wahl" data-t="Bundestagswahl" data-g="4.1">
-  <div class="chn">4.1.4</div>
+<section class="ch" id="wahl" data-t="Bundestagswahl" data-g="1">
+  <div class="chn">1.4</div>
   <h2>Die Bundestagswahl</h2>
   <h3>Welcher Wahlrechtsgrundsatz ist gemeint?</h3>
   <div class="sort" id="grundsaetze"></div>
@@ -404,9 +406,9 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   </div>
 </section>
 
-<section class="ch" id="bundestag" data-t="Bundestag" data-g="4.2">
-  <div class="part">4.2 Die Verfassungsorgane im Gesetzgebungsprozess</div>
-  <div class="chn">4.2.3</div>
+<section class="ch" id="bundestag" data-t="Bundestag" data-g="2">
+  <div class="part">2 Die Verfassungsorgane im Gesetzgebungsprozess</div>
+  <div class="chn">2.1</div>
   <h2>Mehrheiten finden: der Koalitionsrechner</h2>
   <p>Keine Partei hat allein die Mehrheit. Wähle Fraktionen aus, bis mindestens <span class="num">316</span> Sitze zusammenkommen (Kanzlermehrheit).</p>
   <div class="pchips" id="koaChips"></div>
@@ -416,16 +418,16 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <p class="note">Sitze nach dem amtlichen Endergebnis der Bundestagswahl 2025, dazu 1 Sitz für den SSW. Rechnerisch gibt es mehrere Mehrheiten. Politisch kommen nur Bündnisse in Frage, deren Parteien zusammenarbeiten wollen; alle anderen Fraktionen haben eine Zusammenarbeit mit der AfD ausgeschlossen.</p>
 </section>
 
-<section class="ch" id="regierung" data-t="Bundesregierung" data-g="4.2">
-  <div class="chn">4.2.2</div>
+<section class="ch" id="regierung" data-t="Bundesregierung" data-g="2">
+  <div class="chn">2.2</div>
   <h2>Wer entscheidet in der Regierung?</h2>
   <p>Ordne jede Situation einem der drei Grundsätze aus Art. 65 GG zu.</p>
   <div class="sort" id="prinzipien"></div>
   <p class="score" id="prScore"></p>
 </section>
 
-<section class="ch" id="opposition" data-t="Opposition" data-g="4.2">
-  <div class="chn">4.2.1</div>
+<section class="ch" id="opposition" data-t="Opposition" data-g="2">
+  <div class="chn">2.3</div>
   <h2>Welche Rechte erreicht die Opposition?</h2>
   <p>Wähle Oppositionsfraktionen aus. Manche Rechte hat jede Fraktion, für andere braucht man einen Anteil aller 630 Abgeordneten.</p>
   <div class="pchips" id="oppChips"></div>
@@ -434,8 +436,8 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <p class="note">Eine Fraktion braucht mindestens 5 % der Abgeordneten (32). Der SSW hat nur einen Sitz und bildet keine Fraktion.</p>
 </section>
 
-<section class="ch" id="bundesrat" data-t="Bundesrat" data-g="4.2">
-  <div class="chn">4.2.4</div>
+<section class="ch" id="bundesrat" data-t="Bundesrat" data-g="2">
+  <div class="chn">2.4</div>
   <h2>Abstimmung im Bundesrat</h2>
   <p>Tippe auf ein Land, um zwischen Ja, Nein und Enthaltung zu wechseln. Jeder Punkt ist eine Stimme. Ein Land stimmt immer einheitlich ab.</p>
   <div class="seg" id="brSeg" style="margin-bottom:6px"><button data-m="zust" class="on">Zustimmungsgesetz</button><button data-m="gg">Grundgesetzänderung</button></div>
@@ -445,15 +447,15 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" id="brAllJa">Alle Ja</button><button class="btn small" id="brReset">Alle Enthaltung</button></div>
 </section>
 
-<section class="ch" id="praesident" data-t="Bundespräsident" data-g="4.2">
-  <div class="chn">4.2.5</div>
+<section class="ch" id="praesident" data-t="Bundespräsident" data-g="2">
+  <div class="chn">2.5</div>
   <h2>Darf der Bundespräsident das?</h2>
   <div class="sort" id="bpQuiz"></div>
   <p class="score" id="bpScore"></p>
 </section>
 
-<section class="ch" id="gesetz" data-t="Gesetzgebung" data-g="4.2">
-  <div class="chn">4.2.6</div>
+<section class="ch" id="gesetz" data-t="Gesetzgebung" data-g="2">
+  <div class="chn">2.6</div>
   <h2>Der Weg eines Gesetzes</h2>
   <p>Spiele den Weg eines Gesetzes durch. An manchen Stellen entscheidest du, wie es weitergeht.</p>
   <div class="card">
@@ -466,8 +468,8 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   </div>
 </section>
 
-<section class="ch" id="gewaltenteilung" data-t="Gewaltenteilung" data-g="4.2">
-  <div class="chn">4.2.7</div>
+<section class="ch" id="gewaltenteilung" data-t="Gewaltenteilung" data-g="2">
+  <div class="chn">2.7</div>
   <h2>Gewaltenteilung, oder etwa nicht?</h2>
   <div class="gw">
     <div style="--k:var(--blue)"><b>Legislative</b><span>gesetzgebende Gewalt</span></div>
@@ -499,19 +501,19 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
   <div class="dual"><div class="gov"><b>Regierung + Regierungsfraktionen</b>Kanzler, Minister und die Mehrheit im Bundestag arbeiten zusammen.</div><div class="opp"><b>Opposition</b>kritisiert und kontrolliert.</div></div>
 </section>
 
-<section class="ch" id="wiederholen" data-t="Wiederholen" data-g="4">
+<section class="ch" id="wiederholen" data-t="Wiederholen" data-g="0">
   <div class="chn">Was wir wissen</div>
   <h2>Fachbegriffe und Quiz</h2>
-  <h3>4.1 Der öffentliche Meinungsbildungsprozess</h3>
+  <h3>1 Der öffentliche Meinungsbildungsprozess</h3>
   <div class="flips" id="begriffe1"></div>
-  <h3>4.2 Die Verfassungsorgane</h3>
+  <h3>2 Die Verfassungsorgane</h3>
   <div class="flips" id="begriffe2"></div>
-  <h3>Quiz zum ganzen Kapitel</h3>
+  <h3>Quiz zur ganzen Einheit</h3>
   <div class="sort" id="quizBox"></div>
   <p class="score" id="quizScore"></p>
 </section>
 
-<section class="ch" id="arbeitsblaetter" data-t="Arbeitsblätter" data-g="4">
+<section class="ch" id="arbeitsblaetter" data-t="Arbeitsblätter" data-g="0">
   <div class="chn">Material</div>
   <h2>Arbeitsblätter</h2>
   <p>Falls du ein Arbeitsblatt verpasst hast: Hier kannst du es herunterladen.</p>
@@ -521,11 +523,11 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
 <details class="teacher">
   <summary>Hinweise für Lehrkräfte</summary>
   <ul>
-    <li><b>Aufbau:</b> Die Einheit läuft über 15 Arbeitsblätter entlang des Schulbuchkapitels 4 „Die parlamentarische Demokratie in Deutschland“ (4.1.1 bis 4.1.4 und 4.2.1 bis 4.2.7, je ein „Was wir wissen“, Einstieg und „Digital aktiv: Erklärfilm“). Jedes Arbeitsblatt hat Infotexte (M1, M2 …), Arbeitsaufträge mit Sozialform, Zeit und Anforderungsbereich sowie einen QR-Code, der direkt auf den passenden Abschnitt dieser Seite führt (z. B. <code>#wahl</code>, <code>#bundesrat</code>, <code>#gesetz</code>). Die Word-Fassungen lassen sich anpassen.</li>
-    <li><b>Reihenfolge:</b> Die Nummern entsprechen dem Schulbuch, Teil 4.2 ist aber in der Reihenfolge Bundestag (4.2.3), Bundesregierung (4.2.2), Opposition (4.2.1), Bundesrat, Bundespräsident, Gesetzgebung, Gewaltenteilung angeordnet: Erst lernt die Klasse Parlament und Regierung kennen, dann deren Gegenüber.</li>
+    <li><b>Aufbau:</b> Die Einheit läuft über 15 Arbeitsblätter: Einstieg, Teil 1 „Der öffentliche Meinungsbildungsprozess“ (1.1 bis 1.4, dazu 1.5 „Was wir wissen“), Teil 2 „Die Verfassungsorgane im Gesetzgebungsprozess“ (2.1 bis 2.7, dazu 2.8 „Was wir wissen“) und das Projekt „Erklärfilm“. Jedes Arbeitsblatt hat Infotexte (M1, M2 …), Arbeitsaufträge mit Sozialform, Zeit und Anforderungsbereich sowie einen QR-Code, der direkt auf den passenden Abschnitt dieser Seite führt (z. B. <code>#wahl</code>, <code>#bundesrat</code>, <code>#gesetz</code>). Die Word-Fassungen lassen sich anpassen.</li>
+    <li><b>Reihenfolge:</b> Die Nummerierung ist unabhängig vom Schulbuch. In Teil 2 lernt die Klasse erst Bundestag und Bundesregierung kennen, dann deren Gegenüber, die Opposition, danach Bundesrat, Bundespräsident, Gesetzgebung und Gewaltenteilung.</li>
     <li><b>Ausblick Oberstufe:</b> Die Themen werden in der Q1 vertieft, vor allem in Q1.1 (Verfassung und Verfassungswirklichkeit: Gesetzgebungsprozess, Spannungsfeld Exekutive und Legislative, Rolle des Bundesrates), Q1.2 (Parteiendemokratie, Wahlen, Regierungsbildung) und Q1.5 (Gemeinwohl und organisierte Interessen).</li>
     <li><b>Modellrechnung „ohne Hürde“:</b> Sainte-Laguë-Verfahren auf Bundesebene mit gerundeten Zweitstimmenanteilen der Parteien ab 0,7 % (BSW 4,98 %, FDP 4,3 %, Freie Wähler 1,5 %, Tierschutzpartei 1,0 %, Volt 0,7 %); kleinere Parteien sind weggelassen, der SSW-Sitz bleibt. „Mit Hürde“ zeigt das amtliche Ergebnis.</li>
-    <li><b>Stand Dezember 2026:</b> Wahlrecht von 2023 unverändert (630 Sitze, Zweitstimmendeckung, Grundmandatsklausel); Sitzzahlen nach dem amtlichen Endergebnis 2025, durch Fraktionswechsel einzelner Abgeordneter können die aktuellen Fraktionsstärken leicht abweichen. Bundesratspräsident seit 1.11.2026 Hendrik Wüst. Bundesversammlung am 30.01.2027; danach Arbeitsblatt 4.2.5 aktualisieren.</li>
+    <li><b>Stand Dezember 2026:</b> Wahlrecht von 2023 unverändert (630 Sitze, Zweitstimmendeckung, Grundmandatsklausel); Sitzzahlen nach dem amtlichen Endergebnis 2025, durch Fraktionswechsel einzelner Abgeordneter können die aktuellen Fraktionsstärken leicht abweichen. Bundesratspräsident seit 1.11.2026 Hendrik Wüst. Bundesversammlung am 30.01.2027; danach Arbeitsblatt 2.5 aktualisieren.</li>
   </ul>
 </details>
 <footer><span>Verantwortlich: S. Thel</span><span>Quellen: Grundgesetz, Bundeswahlleiterin, Deutscher Bundestag, Bundesrat; Stand Dezember 2026</span></footer>
@@ -554,7 +556,7 @@ paint();
 const secs=[...document.querySelectorAll('section.ch')];
 const nav=$('kapnav');
 let lastG='';
-nav.innerHTML=secs.map(s=>{const g=s.dataset.g;let pre='';if(g!==lastG&&g!=='4'){pre=`<span class="grp">${g}</span>`}lastG=g;return pre+`<a href="#${s.id}">${s.dataset.t}</a>`}).join('');
+nav.innerHTML=secs.map(s=>{const g=s.dataset.g;let pre='';if(g!==lastG&&g!=='0'){pre=`<span class="grp">${g}</span>`}lastG=g;return pre+`<a href="#${s.id}">${s.dataset.t}</a>`}).join('');
 /* aktives Kapitel in der Leiste markieren */
 const links=[...nav.querySelectorAll('a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>a.classList.toggle('on',j===i))}})},{rootMargin:'-30% 0px -60% 0px'});
@@ -594,7 +596,7 @@ const CH=[
  '<b>Bundesregierung:</b> Der Kanzler schlägt die Ministerinnen und Minister vor, der Bundespräsident ernennt sie. Die Regierung ist auf die Unterstützung der Mehrheit im Bundestag angewiesen.'];
 $('chain').onclick=e=>{const b=e.target.closest('.node');if(!b)return;$('chain').querySelectorAll('.node').forEach(x=>x.classList.toggle('open',x===b));$('chainInfo').innerHTML='<p style="margin:0">'+CH[b.dataset.i]+'</p>'};
 
-/* 4.1.1 Parteien */
+/* 1.1 Parteien */
 flips('partyTasks',[
  ['Interessen bündeln','Aus vielen Einzelinteressen machen Parteien ein Programm mit Zielen für alle Politikbereiche.'],
  ['Personal auswählen','Parteien stellen Kandidatinnen und Kandidaten für Wahlen auf, in Wahlkreisen und auf Landeslisten.'],
@@ -616,7 +618,7 @@ function mem(v){const b=$('memBars');
  $('memSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
 $('memSeg').onclick=e=>{const x=e.target.closest('button');if(x)mem(x.dataset.v)};mem('ges');
 
-/* 4.1.2 Lobbyismus */
+/* 1.2 Lobbyismus */
 const LO=['legitim','Grauzone','problematisch'];
 sorter('lobbyCases',LO,[
  ['Ein Verband der Autoindustrie schickt allen Abgeordneten eine schriftliche Stellungnahme zu einem geplanten Klimaschutzgesetz und ist im Lobbyregister eingetragen.',0,'Offene Interessenvertretung mit Eintrag im Lobbyregister ist erlaubt und üblich.'],
@@ -628,7 +630,7 @@ sorter('lobbyCases',LO,[
  ['Eine Agentur trifft sich regelmäßig mit Abgeordneten im Auftrag eines Konzerns, trägt sich aber nicht ins Lobbyregister ein.',2,'Wer regelmäßig Lobbyarbeit macht, muss sich eintragen. Verstöße können mit Bußgeld bestraft werden.']
 ],'lobbyScore',['ok','mid','bad']);
 
-/* 4.1.3 Beteiligung */
+/* 1.3 Beteiligung */
 const FO=[
  ['Wählen','Bund, Land, Gemeinde, Europa','Bundestag und Landtag in Hessen ab 18, Kommunalwahl in Hessen ab 18, Europawahl ab 16','gering, alle paar Jahre','Die wichtigste und gleichste Form: Jede Stimme zählt gleich viel.'],
  ['Petition','alle Ebenen','ohne Altersgrenze','gering bis mittel','Bitte oder Beschwerde an eine Volksvertretung (Art. 17 GG). Mit 30.000 Unterstützenden öffentliche Beratung im Bundestag.'],
@@ -647,7 +649,7 @@ const petUpd=()=>{const v=k=>$(k).value.trim();
 ['pe1','pe2','pe3','pe4','pe5'].forEach(k=>$(k).addEventListener('input',petUpd));petUpd();
 $('petCopy').onclick=async()=>{const b=$('petCopy');try{await navigator.clipboard.writeText($('petPrev').textContent);b.textContent='Kopiert'}catch(e){b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Text kopieren',1800)};
 
-/* 4.1.4 Wahl */
+/* 1.4 Wahl */
 sorter('grundsaetze',['allgemein','unmittelbar','frei','gleich','geheim'],[
  ['Alle Deutschen ab 18 dürfen wählen, egal ob arm oder reich, Mann oder Frau.',0,'Allgemein: Niemand darf wegen Einkommen, Geschlecht, Religion oder Bildung ausgeschlossen werden.'],
  ['Die Wählerinnen und Wähler bestimmen die Abgeordneten selbst, ohne Wahlleute dazwischen.',1,'Unmittelbar: anders als bei der Wahl des US-Präsidenten, bei der Wahlleute dazwischengeschaltet sind.'],
@@ -681,7 +683,7 @@ function wahl(h){const arr=h?BT:OHNE;drawParl($('parlWahl'),arr);leg('legWahl',a
  $('huerdeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.h===h))}
 $('huerdeSeg').onclick=e=>{const b=e.target.closest('button');if(b)wahl(+b.dataset.h)};wahl(1);
 
-/* Wissen 4.1 */
+/* Wissen 1 */
 flips('begriffe1',[
  ['Repräsentative Demokratie','Das Volk wählt Vertreter, die für es Entscheidungen treffen.'],
  ['Partei','Vereinigung mit gemeinsamen politischen Zielen, die an Wahlen teilnimmt (Art. 21 GG).'],
@@ -692,7 +694,7 @@ flips('begriffe1',[
  ['Fünf-Prozent-Hürde','Parteien brauchen mindestens 5 % der Zweitstimmen oder drei Wahlkreise, um Sitze zu bekommen.'],
  ['Zweitstimmendeckung','Ein Wahlkreisgewinner erhält den Sitz nur, wenn die Zweitstimmen seiner Partei dafür reichen.']]);
 
-/* 4.2.1 Opposition */
+/* 2.3 Opposition */
 const OPP=[{id:'afd',n:'AfD',s:152,c:'--afd',f:1},{id:'gruene',n:'Grüne',s:85,c:'--gruene',f:1},{id:'linke',n:'Die Linke',s:64,c:'--linke',f:1},{id:'ssw',n:'SSW',s:1,c:'--ssw',f:0}];
 const RI=[
  ['Kleine und Große Anfragen an die Regierung stellen','eine Fraktion oder 5 % (32)',32,1],
@@ -708,7 +710,7 @@ function oppUpd(){const sel=OPP.filter(p=>oppSel.has(p.id));const s=sel.reduce((
  $('oppChips').querySelectorAll('.pchip').forEach(b=>{const on=oppSel.has(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('oppChips').onclick=e=>{const b=e.target.closest('.pchip');if(!b)return;const id=b.dataset.id;oppSel.has(id)?oppSel.delete(id):oppSel.add(id);oppUpd()};oppUpd();
 
-/* 4.2.2 Prinzipien */
+/* 2.2 Prinzipien */
 sorter('prinzipien',['Kanzlerprinzip','Ressortprinzip','Kollegialprinzip'],[
  ['Der Bundeskanzler legt fest, dass Deutschland mehr Geld für Verteidigung ausgibt. Alle Ministerien müssen sich daran halten.',0,'Der Kanzler bestimmt die Richtlinien der Politik und trägt dafür die Verantwortung.'],
  ['Die Bundesbildungsministerin entscheidet selbst, wie ihr Ministerium ein Förderprogramm für Ausbildungsplätze organisiert.',1,'Innerhalb der Richtlinien leitet jede Ministerin ihr Ressort selbstständig.'],
@@ -716,7 +718,7 @@ sorter('prinzipien',['Kanzlerprinzip','Ressortprinzip','Kollegialprinzip'],[
  ['Ein Gesetzentwurf wird in der Kabinettssitzung am Mittwoch von allen Mitgliedern der Regierung gemeinsam beschlossen.',2,'Gesetzentwürfe der Regierung beschließt das Kabinett gemeinsam.']
 ],'prScore');
 
-/* 4.2.3 Bundestag */
+/* 2.1 Bundestag */
 const koaSel=new Set();
 const KO2=[{id:'cducsu',n:'CDU/CSU',s:208,c:'--union'},{id:'afd',n:'AfD',s:152,c:'--afd'},{id:'spd',n:'SPD',s:120,c:'--spd'},{id:'gruene',n:'Grüne',s:85,c:'--gruene'},{id:'linke',n:'Die Linke',s:64,c:'--linke'}];
 $('koaChips').innerHTML=KO2.map(p=>`<button class="pchip" data-id="${p.id}" style="--k:var(${p.c})" aria-pressed="false">${p.n} <span class="num">${p.s}</span></button>`).join('');
@@ -727,7 +729,7 @@ function koaUpd(){const sel=KO2.filter(p=>koaSel.has(p.id));const s=sel.reduce((
  $('koaChips').querySelectorAll('.pchip').forEach(b=>{const on=koaSel.has(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('koaChips').onclick=e=>{const b=e.target.closest('.pchip');if(!b)return;const id=b.dataset.id;koaSel.has(id)?koaSel.delete(id):koaSel.add(id);koaUpd()};koaUpd();
 
-/* 4.2.4 Bundesrat */
+/* 2.4 Bundesrat */
 const LA=[['Baden-Württemberg',6],['Bayern',6],['Berlin',4],['Brandenburg',4],['Bremen',3],['Hamburg',3],['Hessen',5],['Mecklenburg-Vorpommern',3],['Niedersachsen',6],['Nordrhein-Westfalen',6],['Rheinland-Pfalz',4],['Saarland',3],['Sachsen',4],['Sachsen-Anhalt',4],['Schleswig-Holstein',4],['Thüringen',4]];
 const ST=['ent','ja','nein'],STN={ja:'Ja',nein:'Nein',ent:'Enthaltung'};let la=LA.map(()=>'ent');let brM='zust';
 $('laender').innerHTML=LA.map((l,i)=>`<button class="land${l[0]==='Hessen'?' home':''}" data-i="${i}"><b>${l[0]}</b><span class="st"><span class="dots">${'●'.repeat(l[1])}</span><span class="v"></span></span></button>`).join('');
@@ -742,7 +744,7 @@ $('laender').onclick=e=>{const b=e.target.closest('.land');if(!b)return;const i=
 $('brSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;brM=b.dataset.m;$('brSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));brUpd()};
 $('brAllJa').onclick=()=>{la=LA.map(()=>'ja');brUpd()};$('brReset').onclick=()=>{la=LA.map(()=>'ent');brUpd()};brUpd();
 
-/* 4.2.5 Bundespräsident */
+/* 2.5 Bundespräsident */
 sorter('bpQuiz',['Ja','Nein'],[
  ['Gesetze unterschreiben (ausfertigen) und dabei prüfen, ob sie mit dem Grundgesetz vereinbar sind.',0,'Das ist seine Aufgabe (Art. 82 GG). Bei klaren Verstößen gegen das Grundgesetz kann er die Unterschrift verweigern; das ist bisher nur neunmal vorgekommen.'],
  ['Ein Gesetz stoppen, weil es ihm politisch nicht gefällt.',1,'Nein. Er darf nur rechtlich prüfen, nicht politisch entscheiden.'],
@@ -753,7 +755,7 @@ sorter('bpQuiz',['Ja','Nein'],[
  ['Verurteilte Straftäter begnadigen.',0,'Ja, bei Urteilen, für die der Bund zuständig ist (Art. 60 GG). Das kommt sehr selten vor.']
 ],'bpScore');
 
-/* 4.2.6 Gesetzgebung */
+/* 2.6 Gesetzgebung */
 let gz=[];const P=$('gzPath'),C=$('gzChoice');
 function step(who,txt,cls){gz.push({who,txt,cls});renderGz()}
 function renderGz(){P.innerHTML=gz.map(s=>`<li class="${s.cls||''}"><b class="who">${s.who}</b>${s.txt}</li>`).join('')}
@@ -773,7 +775,7 @@ function fertig(){step('8 · Gegenzeichnung und Ausfertigung','Kanzler oder zust
 function ende(){C.innerHTML='<p class="note" style="margin:4px 0 0">Ende. Probiere mit „Von vorn“ einen anderen Weg aus.</p>'}
 $('gzReset').onclick=gzStart;gzStart();
 
-/* 4.2.7 Gewaltenteilung */
+/* 2.7 Gewaltenteilung */
 sorter('gewalten',['Legislative','Exekutive','Judikative'],[
  ['Deutscher Bundestag',0,'Er beschließt die Bundesgesetze.'],
  ['Bundesregierung',1,'Sie führt die Gesetze aus und leitet die Verwaltung.'],
@@ -800,7 +802,7 @@ $('org').onclick=e=>{const b=e.target.closest('.onode');if(!b)return;const o=ORG
  $('org').querySelectorAll('.onode').forEach(x=>{const r=o.r[x.dataset.o];x.classList.toggle('sel',x===b);x.classList.toggle('rel',!!r);x.classList.toggle('dim',x!==b&&!r);let l=x.querySelector('.rl');if(!l){l=document.createElement('span');l.className='rl';x.appendChild(l)}l.textContent=r||''});
  $('orgOut').innerHTML=`<h3 style="margin-top:0">${b.querySelector('b').textContent.replace(/\u00ad/g,'')}</h3><dl><dt>Wer wählt es?</dt><dd>${o.w}</dd><dt>Wen wählt es?</dt><dd>${o.wen}</dd><dt>Kontrolle</dt><dd>${o.k}</dd></dl>`};
 
-/* Wissen 4.2 */
+/* Wissen 2 */
 flips('begriffe2',[
  ['Opposition','Fraktionen, die nicht an der Regierung beteiligt sind; sie kritisieren, kontrollieren und zeigen Alternativen.'],
  ['Kanzlermehrheit','Mehrheit der Mitglieder des Bundestages, derzeit 316 Stimmen.'],
@@ -834,8 +836,11 @@ const QZ=[
   $('quizScore').textContent=`${ok} von ${done} richtig`+(done===QZ.length?(ok>=10?'. Stark!':'. Schau dir die Kapitel noch einmal an.'):'')}})();
 
 /* Arbeitsblätter */
-const AB=[['PD_4.0_Einstieg','4 Einstieg: Was heißt parlamentarische Demokratie?'],['PD_4.1.1_Parteien','4.1.1 Parteien'],['PD_4.1.2_Lobbyismus','4.1.2 Lobbyismus'],['PD_4.1.3_Beteiligung','4.1.3 Beteiligungsmöglichkeiten'],['PD_4.1.4_Bundestagswahl','4.1.4 Die Bundestagswahl'],['PD_4.1_Was_wir_wissen','4.1 Was wir wissen'],['PD_4.2.3_Bundestag','4.2.3 Bundestag'],['PD_4.2.2_Bundesregierung','4.2.2 Bundesregierung'],['PD_4.2.1_Opposition','4.2.1 Opposition'],['PD_4.2.4_Bundesrat','4.2.4 Föderalismus und Bundesrat'],['PD_4.2.5_Bundespraesident','4.2.5 Bundespräsident'],['PD_4.2.6_Gesetzgebung','4.2.6 Gesetzgebung'],['PD_4.2.7_Gewaltenteilung','4.2.7 Gewaltenteilung'],['PD_4.2_Was_wir_wissen','4.2 Was wir wissen'],['PD_4_Digital_aktiv_Erklaerfilm','Digital aktiv: Erklärfilm']];
-$('abList').innerHTML=AB.map(([f,t])=>`<li><span>${t}</span><span class="dlinks"><a href="parlamentarische-demokratie/${f}.pdf" download>PDF</a><a href="parlamentarische-demokratie/${f}.docx" download>Word</a></span></li>`).join('');
+const AB=[['Einstieg',[['PD_Einstieg','Einstieg: Was heißt parlamentarische Demokratie?']]],
+ ['1 Der öffentliche Meinungsbildungsprozess',[['PD_1.1_Parteien','1.1 Parteien'],['PD_1.2_Lobbyismus','1.2 Lobbyismus'],['PD_1.3_Beteiligung','1.3 Beteiligungsmöglichkeiten'],['PD_1.4_Bundestagswahl','1.4 Die Bundestagswahl'],['PD_1.5_Was_wir_wissen','1.5 Was wir wissen']]],
+ ['2 Die Verfassungsorgane im Gesetzgebungsprozess',[['PD_2.1_Bundestag','2.1 Bundestag'],['PD_2.2_Bundesregierung','2.2 Bundesregierung'],['PD_2.3_Opposition','2.3 Opposition'],['PD_2.4_Bundesrat','2.4 Föderalismus und Bundesrat'],['PD_2.5_Bundespraesident','2.5 Bundespräsident'],['PD_2.6_Gesetzgebung','2.6 Gesetzgebung'],['PD_2.7_Gewaltenteilung','2.7 Gewaltenteilung'],['PD_2.8_Was_wir_wissen','2.8 Was wir wissen']]],
+ ['Projekt',[['PD_Projekt_Erklaerfilm','Einen Erklärfilm erstellen']]]];
+$('abList').innerHTML=AB.map(([g,l])=>`<li class="dlh">${g}</li>`+l.map(([f,t])=>`<li><span>${t}</span><span class="dlinks"><a href="parlamentarische-demokratie/${f}.pdf" download>PDF</a><a href="parlamentarische-demokratie/${f}.docx" download>Word</a></span></li>`).join('')).join('');
 
 }
 </script>
