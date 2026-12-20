@@ -568,7 +568,7 @@ sorter('grundsaetze',['allgemein','unmittelbar','frei','gleich','geheim'],[
  ['Jede Stimme zählt gleich viel, die der Ministerin genauso wie die des Schülers.',3,'Gleich: Jede Stimme hat das gleiche Gewicht.'],
  ['Du machst dein Kreuz allein in der Wahlkabine, niemand darf zusehen.',4,'Geheim: Niemand soll erfahren, wie du gewählt hast. Das schützt die freie Wahl.']
 ]);
-const BI={1:'<h3 style="margin-top:0">Erststimme</h3><p>Deutschland ist in <b>299 Wahlkreise</b> eingeteilt. Mit der Erststimme wählst du eine Person aus deinem Wahlkreis. Wer die meisten Stimmen hat, gewinnt den Wahlkreis. Einen Sitz bekommt sie aber nur, wenn ihre Partei genug Zweitstimmen hat (Zweitstimmendeckung).</p><p class="note" style="margin:0">Hanau gehört zum Wahlkreis 180 (Hanau).</p>',
+const BI={1:'<h3 style="margin-top:0">Erststimme</h3><p>Deutschland ist in <b>299 Wahlkreise</b> eingeteilt. Mit der Erststimme wählst du eine Person aus deinem Wahlkreis. Wer die meisten Stimmen hat, gewinnt den Wahlkreis. Einen Sitz bekommt sie aber nur, wenn ihre Partei genug Zweitstimmen hat (Zweitstimmendeckung).</p><p class="note" style="margin:0">Hanau gehört zum Wahlkreis 179 (Hanau).</p>',
  2:'<h3 style="margin-top:0">Zweitstimme</h3><p>Mit der Zweitstimme wählst du eine <b>Partei</b>. Sie ist die wichtigere Stimme: Die Zweitstimmen entscheiden, wie viele der 630 Sitze jede Partei bekommt. Die Sitze gehen zuerst an die Wahlkreisgewinner der Partei, die übrigen an die Personen auf der Landesliste, der Reihe nach.</p>'};
 $('ballot').onclick=e=>{const h=e.target.closest('.hd');if(!h)return;$('ballot').querySelectorAll('.hd').forEach(x=>x.classList.toggle('on',x===h));$('ballotInfo').innerHTML=BI[h.dataset.s]};
 
