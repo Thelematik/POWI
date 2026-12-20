@@ -160,6 +160,9 @@ ul.dl li{display:flex;justify-content:space-between;gap:10px;align-items:center;
 .opt.cat-ok{background:var(--green-soft);border:2px solid var(--green);color:var(--green);font-weight:700}
 .opt.cat-mid{background:var(--gold-soft);border:2px solid var(--gold);color:var(--gold);font-weight:700}
 .opt.cat-bad{background:var(--red-soft);border:2px solid var(--red);color:var(--red);font-weight:700}
+.opt.cat-leg{background:var(--blue-soft);border:2px solid var(--blue);color:var(--blue);font-weight:700}
+.opt.cat-exe{background:var(--gold-soft);border:2px solid var(--gold);color:var(--gold);font-weight:700}
+.opt.cat-jud{background:var(--red-soft);border:2px solid var(--red);color:var(--red);font-weight:700}
 .opt.miss{border-style:dashed;text-decoration:line-through;opacity:.75}
 .opt.mid{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:600}
 .fb{font-size:.88rem;color:var(--muted)}
@@ -564,9 +567,9 @@ function sorter(id,opts,items,scoreId,cats){const box=$(id);let ok=0,done=0;
  box.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const it=b.closest('.item');if(it.dataset.done)return;const x=items[it.dataset.i],j=+b.dataset.j;it.dataset.done=1;done++;
   const fb=it.querySelector('.fb');
   const good=it.querySelectorAll('.opt')[x[1]];
-  if(cats){good.classList.add('cat-'+cats[x[1]]);good.textContent='✓ '+good.textContent;if(j!==x[1]){b.classList.add('miss');b.textContent='✗ '+b.textContent}}
+  if(cats){good.classList.add('cat-'+cats[x[1]]);good.textContent='✓ '+good.textContent;if(j!==x[1]&&x[3]===j){b.classList.add('cat-'+cats[j]);b.textContent='(✓) '+b.textContent}else if(j!==x[1]){b.classList.add('miss');b.textContent='✗ '+b.textContent}}
   else{good.classList.add('right');if(j!==x[1])b.classList.add('wrong')}
-  if(j!==x[1]&&x[3]===j){b.classList.remove('wrong');b.classList.add('mid');ok++;fb.innerHTML='<b style="color:var(--gold)">Auch vertretbar.</b> '+x[2]}
+  if(j!==x[1]&&x[3]===j){b.classList.remove('wrong');if(!cats)b.classList.add('mid');ok++;fb.innerHTML='<b style="color:var(--gold)">Auch vertretbar.</b> '+x[2]}
   else if(j===x[1]){ok++;fb.innerHTML='<b class="ok">Richtig.</b> '+x[2]}
   else{fb.innerHTML='<b class="no">Nicht ganz.</b> '+x[2]}
   if(scoreId)$(scoreId).textContent=`${ok} von ${done} richtig`+(done===items.length?(ok===items.length?'. Alles richtig!':'.'):'')}}
@@ -777,7 +780,7 @@ sorter('gewalten',['Legislative','Exekutive','Judikative'],[
  ['Hessischer Landtag',0,'Er beschließt die Landesgesetze, z. B. das Schulgesetz.'],
  ['Amtsgericht Hanau',2,'Gerichte sprechen Recht, unabhängig von Regierung und Parlament.'],
  ['Bundesrat',0,'Als Organ wirkt er an der Gesetzgebung mit (Legislative). Seine Mitglieder kommen aber aus den Landesregierungen, also aus der Exekutive. Der Bundesrat ist deshalb ein Beispiel für Gewaltenverschränkung.',1]
-],'gwScore');
+],'gwScore',['leg','exe','jud']);
 
 /* Schaubild Organe */
 const ORG={
