@@ -134,12 +134,14 @@ ul.dl li{display:flex;justify-content:space-between;gap:10px;align-items:center;
 .onode b{font-family:"Source Serif 4",serif;font-size:.95rem;line-height:1.15}
 .onode small{font-size:.72rem;color:var(--muted)}
 .onode.sel{background:var(--blue-soft);border-color:var(--blue)}
-.onode.rel{border-color:var(--red);background:var(--red-soft)}
+.onode.rel{border-color:var(--ink);border-style:dashed;background:var(--paper2)}
+.onode .rl{display:none;font-size:.74rem;font-weight:700;color:var(--ink);line-height:1.2;margin-top:3px}
+.onode.rel .rl{display:block}
 .onode.dim{opacity:.4}
 .onode.wide{grid-column:1/-1}
 .orgout dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}
 .orgout dt{color:var(--muted);font-size:.86rem}.orgout dd{margin:0}
-@media(max-width:560px){.onode b{font-size:.78rem;hyphens:manual}.onode small{display:none}.orgout dl{grid-template-columns:minmax(0,1fr)}.orgout dt{margin-top:6px}}
+@media(max-width:560px){.onode b{font-size:.78rem;hyphens:manual}.onode small{display:none}.onode .rl{font-size:.66rem}.orgout dl{grid-template-columns:minmax(0,1fr)}.orgout dt{margin-top:6px}}
 /* Karten zum Umdrehen */
 .flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:10px 0}
 .flip{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:12px;cursor:pointer;text-align:left;min-height:96px;color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
@@ -491,7 +493,7 @@ footer{margin-top:30px;font-size:.8rem;color:var(--muted);display:flex;justify-c
     <button class="onode" data-o="presse" style="--k:var(--muted);grid-column:span 2"><b>Presse und Öffentlichkeit</b><small>„vierte Gewalt“</small></button>
     <button class="onode wide" data-o="volk" style="--k:var(--ink)"><b>Wahlberechtigte</b><small>„Alle Staatsgewalt geht vom Volke aus.“</small></button>
   </div>
-  <div class="card orgout" id="orgOut" aria-live="polite"><p class="note" style="margin:0">Tippe auf ein Organ. Rot markiert sind die Organe, mit denen es verbunden ist.</p></div>
+  <div class="card orgout" id="orgOut" aria-live="polite"><p class="note" style="margin:0">Tippe auf ein Organ. Die Organe, die mit ihm verbunden sind, werden gestrichelt hervorgehoben und zeigen, was sie mit ihm zu tun haben.</p></div>
   <h3>Der neue Dualismus</h3>
   <p>Im parlamentarischen System steht nicht „das Parlament“ der Regierung gegenüber, sondern die Opposition:</p>
   <div class="dual"><div class="gov"><b>Regierung + Regierungsfraktionen</b>Kanzler, Minister und die Mehrheit im Bundestag arbeiten zusammen.</div><div class="opp"><b>Opposition</b>kritisiert und kontrolliert.</div></div>
@@ -784,18 +786,18 @@ sorter('gewalten',['Legislative','Exekutive','Judikative'],[
 
 /* Schaubild Organe */
 const ORG={
- volk:{w:'niemand: Von hier geht alle Staatsgewalt aus',wen:'Bundestag, Landtage (und damit indirekt alle anderen Organe)',k:'Bei jeder Wahl, dazu durch Presse und Öffentlichkeit.',r:['bt','lt','presse']},
- bt:{w:'die Wahlberechtigten, alle vier Jahre',wen:'den Bundeskanzler; die Hälfte der Verfassungsrichter; stellt die Hälfte der Bundesversammlung',k:'kontrolliert die Bundesregierung (Anfragen, Untersuchungsausschüsse, Haushalt, Misstrauensvotum); wird vom Bundesverfassungsgericht kontrolliert',r:['volk','br','bverfg','bv','brat']},
- br:{w:'der Bundestag wählt den Kanzler; die Minister ernennt der Bundespräsident auf Vorschlag des Kanzlers',wen:'niemanden',k:'wird vom Bundestag und vom Bundesverfassungsgericht kontrolliert; Gesetze brauchen ihre Gegenzeichnung',r:['bt','bp','bverfg']},
- brat:{w:'nicht gewählt: Mitglieder der Landesregierungen',wen:'die Hälfte der Verfassungsrichter',k:'wirkt an der Gesetzgebung mit; Zustimmungsgesetze brauchen seine Mehrheit',r:['lr','bt','bverfg']},
- bp:{w:'die Bundesversammlung, alle fünf Jahre',wen:'ernennt Kanzler, Minister und Bundesrichter',k:'prüft Gesetze vor der Ausfertigung; seine Handlungen brauchen die Gegenzeichnung der Regierung',r:['bv','br']},
- bv:{w:'besteht aus allen Bundestagsabgeordneten und ebenso vielen von den Landtagen gewählten Mitgliedern',wen:'den Bundespräsidenten',k:'keine Kontrollaufgabe',r:['bt','lt','bp']},
- bverfg:{w:'je zur Hälfte von Bundestag und Bundesrat, mit Zweidrittelmehrheit, für zwölf Jahre',wen:'niemanden',k:'kontrolliert alle anderen Organe: Es kann Gesetze für verfassungswidrig erklären',r:['bt','brat','br']},
- lr:{w:'der Landtag wählt den Ministerpräsidenten oder die Ministerpräsidentin',wen:'niemanden',k:'entsendet Mitglieder in den Bundesrat',r:['lt','brat']},
- lt:{w:'die Wahlberechtigten im Land',wen:'die Landesregierung; Mitglieder der Bundesversammlung',k:'kontrolliert die Landesregierung',r:['volk','lr','bv']},
- presse:{w:'nicht gewählt, frei und unabhängig (Art. 5 GG)',wen:'niemanden',k:'berichtet, deckt auf, kritisiert; keine Staatsgewalt, aber eine wichtige Kontrolle',r:['volk','bt','br']}};
+ volk:{w:'niemand: Von hier geht alle Staatsgewalt aus',wen:'Bundestag, Landtage (und damit indirekt alle anderen Organe)',k:'Bei jeder Wahl, dazu durch Presse und Öffentlichkeit.',r:{bt:'wird von ihnen gewählt',lt:'wird von ihnen gewählt',presse:'informiert sie'}},
+ bt:{w:'die Wahlberechtigten, alle vier Jahre',wen:'den Bundeskanzler; die Hälfte der Verfassungsrichter; stellt die Hälfte der Bundesversammlung',k:'kontrolliert die Bundesregierung (Anfragen, Untersuchungsausschüsse, Haushalt, Misstrauensvotum); wird vom Bundesverfassungsgericht kontrolliert',r:{volk:'wählen ihn',br:'Kanzler wird von ihm gewählt; wird von ihm kontrolliert',bverfg:'kontrolliert ihn; Richter zur Hälfte von ihm gewählt',bv:'Hälfte der Mitglieder kommt aus ihm',brat:'beschließt mit ihm Gesetze'}},
+ br:{w:'der Bundestag wählt den Kanzler; die Minister ernennt der Bundespräsident auf Vorschlag des Kanzlers',wen:'niemanden',k:'wird vom Bundestag und vom Bundesverfassungsgericht kontrolliert; Gesetze brauchen ihre Gegenzeichnung',r:{bt:'wählt den Kanzler, kontrolliert sie',bp:'ernennt Kanzler und Minister',bverfg:'kontrolliert sie'}},
+ brat:{w:'nicht gewählt: Mitglieder der Landesregierungen',wen:'die Hälfte der Verfassungsrichter',k:'wirkt an der Gesetzgebung mit; Zustimmungsgesetze brauchen seine Mehrheit',r:{lr:'stellen seine Mitglieder',bt:'beschließt mit ihm Gesetze',bverfg:'Richter zur Hälfte von ihm gewählt'}},
+ bp:{w:'die Bundesversammlung, alle fünf Jahre',wen:'ernennt Kanzler, Minister und Bundesrichter',k:'prüft Gesetze vor der Ausfertigung; seine Handlungen brauchen die Gegenzeichnung der Regierung',r:{bv:'wählt ihn',br:'wird von ihm ernannt; zeichnet gegen'}},
+ bv:{w:'besteht aus allen Bundestagsabgeordneten und ebenso vielen von den Landtagen gewählten Mitgliedern',wen:'den Bundespräsidenten',k:'keine Kontrollaufgabe',r:{bt:'stellt die Hälfte der Mitglieder',lt:'wählen die andere Hälfte',bp:'wird von ihr gewählt'}},
+ bverfg:{w:'je zur Hälfte von Bundestag und Bundesrat, mit Zweidrittelmehrheit, für zwölf Jahre',wen:'niemanden',k:'kontrolliert alle anderen Organe: Es kann Gesetze für verfassungswidrig erklären',r:{bt:'wählt die Hälfte der Richter; wird kontrolliert',brat:'wählt die Hälfte der Richter; wird kontrolliert',br:'wird kontrolliert'}},
+ lr:{w:'der Landtag wählt den Ministerpräsidenten oder die Ministerpräsidentin',wen:'niemanden',k:'entsendet Mitglieder in den Bundesrat',r:{lt:'wählt den Regierungschef, kontrolliert sie',brat:'bekommt von ihr Mitglieder'}},
+ lt:{w:'die Wahlberechtigten im Land',wen:'die Landesregierung; Mitglieder der Bundesversammlung',k:'kontrolliert die Landesregierung',r:{volk:'wählen ihn',lr:'wird von ihm gewählt und kontrolliert',bv:'bekommt von ihm Mitglieder'}},
+ presse:{w:'nicht gewählt, frei und unabhängig (Art. 5 GG)',wen:'niemanden',k:'berichtet, deckt auf, kritisiert; keine Staatsgewalt, aber eine wichtige Kontrolle',r:{volk:'wird von ihr informiert',bt:'wird von ihr beobachtet und kritisiert',br:'wird von ihr beobachtet und kritisiert'}}};
 $('org').onclick=e=>{const b=e.target.closest('.onode');if(!b)return;const o=ORG[b.dataset.o];
- $('org').querySelectorAll('.onode').forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('rel',o.r.includes(x.dataset.o));x.classList.toggle('dim',x!==b&&!o.r.includes(x.dataset.o))});
+ $('org').querySelectorAll('.onode').forEach(x=>{const r=o.r[x.dataset.o];x.classList.toggle('sel',x===b);x.classList.toggle('rel',!!r);x.classList.toggle('dim',x!==b&&!r);let l=x.querySelector('.rl');if(!l){l=document.createElement('span');l.className='rl';x.appendChild(l)}l.textContent=r||''});
  $('orgOut').innerHTML=`<h3 style="margin-top:0">${b.querySelector('b').textContent.replace(/\u00ad/g,'')}</h3><dl><dt>Wer wählt es?</dt><dd>${o.w}</dd><dt>Wen wählt es?</dt><dd>${o.wen}</dd><dt>Kontrolle</dt><dd>${o.k}</dd></dl>`};
 
 /* Wissen 4.2 */
