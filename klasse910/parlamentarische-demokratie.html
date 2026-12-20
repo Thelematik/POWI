@@ -566,7 +566,8 @@ function sorter(id,opts,items,scoreId,cats){const box=$(id);let ok=0,done=0;
   const good=it.querySelectorAll('.opt')[x[1]];
   if(cats){good.classList.add('cat-'+cats[x[1]]);good.textContent='✓ '+good.textContent;if(j!==x[1]){b.classList.add('miss');b.textContent='✗ '+b.textContent}}
   else{good.classList.add('right');if(j!==x[1])b.classList.add('wrong')}
-  if(j===x[1]){ok++;fb.innerHTML='<b class="ok">Richtig.</b> '+x[2]}
+  if(j!==x[1]&&x[3]===j){b.classList.remove('wrong');b.classList.add('mid');ok++;fb.innerHTML='<b style="color:var(--gold)">Auch vertretbar.</b> '+x[2]}
+  else if(j===x[1]){ok++;fb.innerHTML='<b class="ok">Richtig.</b> '+x[2]}
   else{fb.innerHTML='<b class="no">Nicht ganz.</b> '+x[2]}
   if(scoreId)$(scoreId).textContent=`${ok} von ${done} richtig`+(done===items.length?(ok===items.length?'. Alles richtig!':'.'):'')}}
 document.querySelectorAll('[data-scale]').forEach(sc=>sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...sc.children].forEach(x=>x.classList.toggle('on',x===b))});
@@ -775,7 +776,7 @@ sorter('gewalten',['Legislative','Exekutive','Judikative'],[
  ['Polizei in Hanau',1,'Die Polizei gehört zur Verwaltung des Landes Hessen, also zur Exekutive.'],
  ['Hessischer Landtag',0,'Er beschließt die Landesgesetze, z. B. das Schulgesetz.'],
  ['Amtsgericht Hanau',2,'Gerichte sprechen Recht, unabhängig von Regierung und Parlament.'],
- ['Bundesrat',0,'Er wirkt an der Gesetzgebung mit. Seine Mitglieder sind aber Teil der Landesregierungen, also eigentlich Exekutive. Ein Beispiel für Gewaltenverschränkung.']
+ ['Bundesrat',0,'Als Organ wirkt er an der Gesetzgebung mit (Legislative). Seine Mitglieder kommen aber aus den Landesregierungen, also aus der Exekutive. Der Bundesrat ist deshalb ein Beispiel für Gewaltenverschränkung.',1]
 ],'gwScore');
 
 /* Schaubild Organe */
