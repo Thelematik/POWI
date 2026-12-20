@@ -133,11 +133,11 @@ ul.dl li{display:flex;justify-content:space-between;gap:10px;align-items:center;
 .onode{border:2px solid var(--line);border-top:5px solid var(--k);background:var(--paper);border-radius:9px;padding:8px;min-height:64px;cursor:pointer;color:var(--ink);text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .onode b{font-family:"Source Serif 4",serif;font-size:.95rem;line-height:1.15}
 .onode small{font-size:.72rem;color:var(--muted)}
-.onode.sel{background:var(--blue-soft);border-color:var(--blue)}
-.onode.rel{border-color:var(--ink);border-style:dashed;background:var(--paper2)}
+.onode.sel{background:var(--blue-soft);border-color:var(--blue);box-shadow:0 0 0 3px var(--blue)}
+.onode.rel{border-color:var(--ink);background:var(--paper);box-shadow:0 0 0 2px var(--ink),0 4px 12px rgba(0,0,0,.18)}
 .onode .rl{display:none;font-size:.74rem;font-weight:700;color:var(--ink);line-height:1.2;margin-top:3px}
 .onode.rel .rl{display:block}
-.onode.dim{opacity:.4}
+.onode.dim{opacity:.3}
 .onode.wide{grid-column:1/-1}
 .orgout dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0}
 .orgout dt{color:var(--muted);font-size:.86rem}.orgout dd{margin:0}
